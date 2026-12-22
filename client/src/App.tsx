@@ -7,7 +7,6 @@ import { MaintenanceCard } from './components/MaintenanceCard';
 import { LoginScreen } from './components/LoginScreen';
 import { Lobby } from './components/Lobby';
 import { Board } from './components/Board';
-import { OrientationGuard } from './components/OrientationGuard';
 import { InactivityWarningModal } from './components/InactivityWarningModal';
 import { useGameState } from './hooks/useGameState';
 import { useInactivityTimeout } from './hooks/useInactivityTimeout';
@@ -282,8 +281,7 @@ function GameRouter({ auth, isGuest, onLogout }: GameRouterProps): React.ReactEl
   const showBoard = Boolean(activeScreen === 'board' && gameState && myPlayerId);
 
   return (
-    <OrientationGuard enabled={showBoard}>
-      <div className="relative w-screen h-screen overflow-hidden">
+    <div className="relative w-screen h-screen overflow-hidden">
         {showBoard && gameState && myPlayerId ? (
           <div
             key="board"
@@ -345,6 +343,5 @@ function GameRouter({ auth, isGuest, onLogout }: GameRouterProps): React.ReactEl
           />
         )}
       </div>
-    </OrientationGuard>
   );
 }

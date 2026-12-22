@@ -269,7 +269,13 @@ export class RoomManager {
 
     if (!roomId || !playerId) return;
     const room = this.rooms.get(roomId);
-    if (room?.countdownTimer) {
+    if (!room) {
+      this.socketToRoom.delete(socket.id);
+      this.socketToPlayer.delete(socket.id);
+      socket.leave(roomId);
+      return;
+    }
+    if (room.countdownTimer) {
       clearInterval(room.countdownTimer);
       room.countdownTimer = null;
       this.broadcastCountdownCancel(room);

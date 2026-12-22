@@ -23,6 +23,7 @@ import { TutorialModal } from './TutorialModal';
 import { getHeroSignature, playHeroSignatureSound, type HeroSignature } from '../data/heroSignatures';
 import type { Card } from '@shared/types/game.types';
 import { FinalRoundModal } from './FinalRoundModal';
+import { PortraitBoard } from './PortraitBoard';
 
 import type { UserProfile } from '../hooks/useAuth';
 
@@ -46,7 +47,33 @@ const GAUNTLET_5_BONUS_STONES: CrystalColor[] = [
   'ruby',      // Reality (Red)
 ];
 
-export const Board: React.FC<BoardProps> = ({
+function useIsPortraitMobile(): boolean {
+  const getMatch = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(orientation: portrait) and (max-width: 900px)').matches;
+
+  const [isPortrait, setIsPortrait] = useState<boolean>(getMatch);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(orientation: portrait) and (max-width: 900px)');
+    const onChange = (e: MediaQueryListEvent) => setIsPortrait(e.matches);
+    setIsPortrait(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return isPortrait;
+}
+
+export const Board: React.FC<BoardProps> = (props) => {
+  const isPortrait = useIsPortraitMobile();
+  if (isPortrait) {
+    return <PortraitBoard {...props} />;
+  }
+  return <LandscapeBoard {...props} />;
+};
+
+const LandscapeBoard: React.FC<BoardProps> = ({
   state,
   myPlayerId,
   onSendAction,
