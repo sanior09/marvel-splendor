@@ -308,15 +308,27 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
                   : meta.border
               }`}
             >
-              {/* Tier + Bonus Stone Gradient Background */}
-              <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  background: `radial-gradient(circle at 80% 15%, rgba(255,255,255,0.14) 0%, rgba(15,23,42,0.92) 70%)`,
-                }}
-              />
+              {/* Fallback Tier + Bonus Stone Gradient Background */}
               <div
                 className={`absolute inset-0 pointer-events-none opacity-45 ${STONE_META[card.bonusColor].bg}`}
+              />
+              {/* Real Character Portrait Image (same path as CardSlot) */}
+              <img
+                src={`/images/cards/${card.id}.jpg`}
+                alt={card.name}
+                className="absolute inset-0 w-full h-full object-cover object-top z-0"
+                loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+              />
+              {/* Readability gradient overlay */}
+              <div
+                className="absolute inset-0 pointer-events-none z-0"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.08) 42%, rgba(0,0,0,0.84) 100%)',
+                }}
               />
 
               {/* Top row: Victory Points + Bonus Stone */}
@@ -346,9 +358,9 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
                 </div>
               </div>
 
-              {/* Center: Hero Name */}
-              <div className="relative z-10 px-1 my-auto text-center">
-                <div className="text-[8.5px] font-bold text-white/95 leading-tight line-clamp-2 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]">
+              {/* Center: Hero Name (aligned near bottom so artwork face stays visible) */}
+              <div className="relative z-10 px-1 mt-auto mb-0.5 text-center">
+                <div className="text-[8px] font-bold text-white/95 leading-tight truncate drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">
                   {card.name}
                 </div>
               </div>
@@ -627,19 +639,28 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
             return (
               <div
                 key={g.id}
-                className={`flex-shrink-0 h-11 px-2 rounded-lg border flex flex-col justify-between py-1 ${
+                className={`relative overflow-hidden flex-shrink-0 h-11 px-2 rounded-lg border flex flex-col justify-between py-1 ${
                   eligible
                     ? 'bg-emerald-900/80 border-emerald-300 ring-1 ring-emerald-300'
                     : 'bg-slate-900/85 border-white/20'
                 }`}
               >
-                <div className="flex items-center justify-between gap-1.5 leading-none">
-                  <span className="text-[9px] font-bold text-white whitespace-nowrap">
+                <img
+                  src={`/images/locations/${g.id}.jpg`}
+                  alt={g.name}
+                  className="absolute inset-0 w-full h-full object-cover z-0"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/75 z-0 pointer-events-none" />
+                <div className="relative z-10 flex items-center justify-between gap-1.5 leading-none">
+                  <span className="text-[9px] font-bold text-white whitespace-nowrap drop-shadow">
                     {g.name}
                   </span>
-                  <span className="text-[9px] font-num font-black text-yellow-300">+3</span>
+                  <span className="text-[9px] font-num font-black text-yellow-300 drop-shadow">+3</span>
                 </div>
-                <div className="flex items-center gap-1">
+                <div className="relative z-10 flex items-center gap-1">
                   {reqs.map(([c, v]) => (
                     <span
                       key={c}
@@ -800,19 +821,30 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
             >
               <div className="flex gap-3">
                 <div
-                  className={`w-20 h-28 rounded-xl overflow-hidden border border-white/25 flex-shrink-0 flex flex-col items-center justify-center gap-1.5 relative ${STONE_META[card.bonusColor].bg}`}
+                  className={`w-24 h-32 rounded-xl overflow-hidden border border-white/25 flex-shrink-0 flex flex-col items-center justify-center gap-1.5 relative ${STONE_META[card.bonusColor].bg}`}
                 >
                   <img
-                    src={`/images/tokens/${card.bonusColor}.png`}
-                    alt={card.bonusColor}
-                    className="w-10 h-10 object-contain drop-shadow"
+                    src={`/images/cards/${card.id}.jpg`}
+                    alt={card.name}
+                    className="absolute inset-0 w-full h-full object-cover object-top z-0"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/50 z-0 pointer-events-none" />
                   {card.points > 0 && (
-                    <span className="px-1.5 py-0.5 rounded bg-black/80 text-yellow-300 font-num font-black text-xs">
-                      {card.points}P
+                    <span className="absolute top-1 left-1 z-10 px-1.5 py-0.5 rounded bg-black/85 border border-yellow-400/70 text-yellow-300 font-num font-black text-xs leading-none">
+                      {card.points}
                     </span>
                   )}
-                  <span className="text-[9px] font-bold text-white/80 uppercase">
+                  <span className="absolute top-1 right-1 z-10 w-5 h-5 rounded-full bg-black/80 border border-white/40 flex items-center justify-center">
+                    <img
+                      src={`/images/tokens/${card.bonusColor}.png`}
+                      alt={card.bonusColor}
+                      className="w-4 h-4 object-contain"
+                    />
+                  </span>
+                  <span className="absolute bottom-1 inset-x-1 z-10 text-center text-[9px] font-bold text-white/90 bg-black/65 rounded py-0.5 uppercase">
                     Tier {card.tier}
                   </span>
                 </div>
