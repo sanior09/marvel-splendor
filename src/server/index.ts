@@ -34,10 +34,13 @@ const app = express();
 app.use(cors({ origin: corsOrigin }));
 app.use(express.json());
 
-// ── Connect MongoDB ────────────────────────────────────────────
-userManager.connect(MONGODB_URI).catch((err) => {
-  console.error('[Server] MongoDB connection error:', err);
-});
+// ── Connect MongoDB & Restore Active Rooms ─────────────────────
+userManager
+  .connect(MONGODB_URI)
+  .then(() => roomManager.restoreActiveRooms())
+  .catch((err) => {
+    console.error('[Server] MongoDB connection error:', err);
+  });
 
 // ── Health Check & DB Status ────────────────────────────────────
 app.get('/health', (_req: Request, res: Response): void => {

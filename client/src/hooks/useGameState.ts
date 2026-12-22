@@ -2,7 +2,7 @@
 //  useGameState.ts — Game State Subscription Hook
 // ============================================================
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import type { GameState, GameAction, RoomInfo } from '@shared/types/game.types';
 import { useSocket } from './useSocket';
 
@@ -43,24 +43,89 @@ export function useGameState(myPlayerId: string | null): UseGameStateReturn {
   const [error, setError] = useState<string | null>(null);
   const [countdown, setCountdown] = useState<number | null>(null);
 
+  // Track active room session so Socket reconnects / "Not in a room" auto-rejoin cleanly
+  const activeSessionRef = useRef<{
+    roomId: string;
+    playerName: string;
+    avatarUrl?: string;
+    accountId?: string;
+  } | null>(null);
+  const isRejoiningRef = useRef<boolean>(false);
+
+  const resetToLobby = useCallback((): void => {
+    activeSessionRef.current = null;
+    setGameState(null);
+    setRoomInfo(null);
+    setGameOverData(null);
+    setCountdown(null);
+    setError(null);
+  }, []);
+
+  const attemptRejoin = useCallback(
+    (resetOnFail: boolean): void => {
+      const session = activeSessionRef.current;
+      if (!session) {
+        if (resetOnFail) resetToLobby();
+        return;
+      }
+      if (isRejoiningRef.current) return;
+      isRejoiningRef.current = true;
+
+      socket.emit(
+        'room:join',
+        {
+          roomId: session.roomId,
+          playerName: session.playerName,
+          avatarUrl: session.avatarUrl,
+          accountId: session.accountId,
+        } as any,
+        (result) => {
+          isRejoiningRef.current = false;
+          if (result.success && result.room) {
+            setRoomInfo(result.room);
+            setError((prev) => (prev === 'Not in a room' || prev === 'Room not found' ? null : prev));
+          } else if (resetOnFail) {
+            resetToLobby();
+          }
+        },
+      );
+    },
+    [socket, resetToLobby],
+  );
+
   useEffect(() => {
-    const onConnect = (): void => setConnectionStatus('connected');
+    const onConnect = (): void => {
+      setConnectionStatus('connected');
+      // Silently re-bind new socket.id into active room after mobile tab switch / network blip
+      if (activeSessionRef.current) {
+        attemptRejoin(false);
+      }
+    };
     const onDisconnect = (): void => setConnectionStatus('disconnected');
     const onConnectError = (): void => setConnectionStatus('error');
 
     const onCountdown = ({ seconds }: { seconds: number }): void => setCountdown(seconds);
     const onCountdownCancel = (): void => setCountdown(null);
-    const onStateUpdate = (state: GameState): void => { setGameState(state); setCountdown(null); };
+    const onStateUpdate = (state: GameState): void => {
+      setGameState(state);
+      setCountdown(null);
+      setError((prev) => (prev === 'Not in a room' || prev === 'Room not found' ? null : prev));
+    };
     const onRoomUpdated = (room: RoomInfo): void => setRoomInfo(room);
-    const onGameError = ({ message }: { message: string }): void => setError(message);
+    const onGameError = ({ message }: { message: string }): void => {
+      if (message === 'Not in a room' || message === 'Room not found') {
+        // Attempt silent recovery; if room truly vanished (e.g. expired), return cleanly to Lobby
+        attemptRejoin(true);
+        return;
+      }
+      setError(message);
+    };
     const onGameOver = (payload: { winners: string[]; xpData?: Record<string, any> }): void => {
+      activeSessionRef.current = null;
       setGameOverData(payload);
     };
     const onPlayerKickedAfk = (): void => {
-      setGameState(null);
-      setRoomInfo(null);
-      setGameOverData(null);
-      setCountdown(null);
+      resetToLobby();
     };
 
     socket.on('connect', onConnect);
@@ -88,11 +153,12 @@ export function useGameState(myPlayerId: string | null): UseGameStateReturn {
       socket.off('game:over', onGameOver);
       socket.off('player:kickedAfk', onPlayerKickedAfk);
     };
-  }, [socket]);
+  }, [socket, attemptRejoin, resetToLobby]);
 
   const createRoom = useCallback(
     (playerName: string, callback: (room: RoomInfo) => void, mapId?: string, avatarUrl?: string, targetScore?: number, accountId?: string) => {
       socket.emit('room:create', { playerName, mapId, avatarUrl, targetScore, accountId } as any, (room) => {
+        activeSessionRef.current = { roomId: room.roomId, playerName, avatarUrl, accountId };
         setRoomInfo(room);
         callback(room);
       });
@@ -113,6 +179,7 @@ export function useGameState(myPlayerId: string | null): UseGameStateReturn {
     ) => {
       socket.emit('room:createSolo', { playerName, botCount, botNames, mapId, avatarUrl, targetScore, accountId } as any, (result) => {
         if (result.success && result.room) {
+          activeSessionRef.current = { roomId: result.room.roomId, playerName, avatarUrl, accountId };
           setRoomInfo(result.room);
           callback?.(result.room);
         } else {
@@ -148,6 +215,7 @@ export function useGameState(myPlayerId: string | null): UseGameStateReturn {
     ) => {
       socket.emit('room:join', { roomId, playerName, avatarUrl, accountId } as any, (result) => {
         if (result.success && result.room) {
+          activeSessionRef.current = { roomId: result.room.roomId, playerName, avatarUrl, accountId };
           setRoomInfo(result.room);
           callback(true, undefined, result.room);
         } else {
@@ -160,19 +228,23 @@ export function useGameState(myPlayerId: string | null): UseGameStateReturn {
 
   const leaveRoom = useCallback(
     (payload?: { roomId?: string; playerId?: string }) => {
+      activeSessionRef.current = null;
       socket.emit('room:leave', payload);
       setGameState(null);
       setRoomInfo(null);
       setCountdown(null);
+      setError(null);
     },
     [socket],
   );
 
   const afkTimeout = useCallback(
     (roomId: string, playerId: string) => {
+      activeSessionRef.current = null;
       socket.emit('room:afkTimeout', { roomId, playerId });
       setGameState(null);
       setRoomInfo(null);
+      setError(null);
     },
     [socket],
   );

@@ -24,6 +24,7 @@ import {
 } from '../engine/GameLogic';
 import { computeBotAction } from '../engine/BotLogic';
 import { userManager, XP_AWARDS } from './UserManager';
+import { saveActiveRoom, deleteActiveRoom, loadActiveRooms } from './RoomStore';
 
 // ─── Internal Types ───────────────────────────────────────────
 
@@ -120,8 +121,61 @@ export class RoomManager {
         }
         if (room.countdownTimer) clearInterval(room.countdownTimer);
         this.rooms.delete(roomId);
+        deleteActiveRoom(roomId);
       }
     }
+  }
+
+  /** Restore active playing rooms from MongoDB after a server restart/redeploy. */
+  async restoreActiveRooms(): Promise<void> {
+    const savedRooms = await loadActiveRooms();
+    if (savedRooms.length === 0) return;
+
+    const now = Date.now();
+    let restored = 0;
+    for (const raw of savedRooms) {
+      if (!raw || !raw.roomId || raw.status !== 'playing' || !raw.gameState) {
+        if (raw?.roomId) deleteActiveRoom(raw.roomId);
+        continue;
+      }
+      if (this.rooms.has(raw.roomId)) continue;
+
+      const room: Room = {
+        roomId: raw.roomId,
+        hostId: raw.hostId,
+        sessions: Array.isArray(raw.sessions) ? raw.sessions : [],
+        maxPlayers: raw.maxPlayers ?? 4,
+        status: 'playing',
+        mapId: raw.mapId ?? 'asgard',
+        targetScore: raw.targetScore ?? 16,
+        gameState: raw.gameState,
+        decks: raw.decks ?? { tier1: [], tier2: [], tier3: [] },
+        // Reset AFK clocks so returning players get a fresh grace window after restart
+        lastActivity: now,
+        lastTurnTime: now,
+        countdownTimer: null,
+      };
+      this.rooms.set(room.roomId, room);
+      restored++;
+    }
+    if (restored > 0) {
+      console.log(`[RoomManager] Restored ${restored} active room(s) from MongoDB`);
+    }
+  }
+
+  private persistRoom(room: Room): void {
+    if (room.status !== 'playing' || !room.gameState) return;
+    saveActiveRoom(room.roomId, {
+      roomId: room.roomId,
+      hostId: room.hostId,
+      sessions: room.sessions,
+      maxPlayers: room.maxPlayers,
+      status: room.status,
+      mapId: room.mapId,
+      targetScore: room.targetScore,
+      gameState: room.gameState,
+      decks: room.decks,
+    });
   }
 
   isRoomActive(roomId: string): boolean {
@@ -210,7 +264,10 @@ export class RoomManager {
       if (room.status === 'playing' && room.gameState) {
         const pState = room.gameState.players.find((p) => p.id === existingSession.id);
         if (pState) pState.isBot = false;
+        room.lastTurnTime = Date.now();
+        this.persistRoom(room);
         socket.emit('game:stateUpdate', sanitizeStateForPlayer(room.gameState, existingSession.id));
+        this.checkBotTurn(roomId);
       }
 
       console.log(`[RoomManager] ${existingSession.name} (${existingSession.id}) reconnected to room ${roomId}`);
@@ -302,6 +359,7 @@ export class RoomManager {
     // Clean up empty rooms or rooms where only bots remain
     if (room.sessions.length === 0 || room.sessions.every((s) => s.isBot)) {
       this.rooms.delete(roomId);
+      deleteActiveRoom(roomId);
       console.log(`[RoomManager] Room ${roomId} deleted (empty or only bots left)`);
       return;
     }
@@ -338,6 +396,7 @@ export class RoomManager {
       const sock = this.io.sockets.sockets.get(session.socketId);
       if (sock) sock.leave(roomId);
       this.rooms.delete(roomId);
+      deleteActiveRoom(roomId);
       console.log(`[RoomManager] Active room ${roomId} deleted (all humans left, reason: ${reason})`);
       return true;
     }
@@ -844,6 +903,7 @@ export class RoomManager {
     }
 
     this.io.to(room.roomId).emit('game:over', { winners: gameState.winners, xpData });
+    deleteActiveRoom(room.roomId);
   }
 
   // ─── Broadcast State ────────────────────────────────────────
@@ -861,6 +921,10 @@ export class RoomManager {
       const sanitized = sanitizeStateForPlayer(room.gameState, session.id);
       this.io.to(session.socketId).emit('game:stateUpdate', sanitized);
     }
+
+    if (room.status === 'playing') {
+      this.persistRoom(room);
+    }
   }
 
   // ─── List Rooms ─────────────────────────────────────────────
@@ -875,6 +939,18 @@ export class RoomManager {
 
   handleDisconnect(socket: Socket): void {
     console.log(`[RoomManager] Socket disconnected: ${socket.id}`);
+    const roomId = this.socketToRoom.get(socket.id);
+    const room = roomId ? this.rooms.get(roomId) : undefined;
+
+    // During an active game, keep the player's seat so mobile network blips / tab switches
+    // can seamlessly reconnect via room:join. Abandoned games are still cleaned up by the
+    // existing 3m turn timeout and 4m inactivity sweep.
+    if (room && room.status === 'playing' && room.gameState && room.gameState.phase !== 'finished') {
+      this.socketToRoom.delete(socket.id);
+      this.socketToPlayer.delete(socket.id);
+      return;
+    }
+
     this.leaveRoom(socket);
   }
 
