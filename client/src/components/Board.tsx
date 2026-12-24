@@ -20,6 +20,7 @@ import { soundManager } from '../utils/soundManager';
 import { getMarvelMap } from '../data/marvelMaps';
 import { HeroRecruitVFX } from './HeroRecruitVFX';
 import { TutorialModal } from './TutorialModal';
+import { SoundToggle } from './SoundToggle';
 import { getHeroSignature, playHeroSignatureSound, type HeroSignature } from '../data/heroSignatures';
 import type { Card } from '@shared/types/game.types';
 import { FinalRoundModal } from './FinalRoundModal';
@@ -255,7 +256,7 @@ const LandscapeBoard: React.FC<BoardProps> = ({
       {/* Board slots */}
       {slots.map((card, i) => (
         <CardSlot
-          key={card?.id ?? `empty-t${tier}-${i}`}
+          key={`slot-t${tier}-${i}`}
           card={card}
           isMyTurn={isMyTurn}
           currentPlayer={myPlayer}
@@ -352,6 +353,8 @@ const LandscapeBoard: React.FC<BoardProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
+            <SoundToggle />
+
             {/* Interactive Tutorial Guide */}
             <button
               type="button"

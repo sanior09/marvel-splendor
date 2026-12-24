@@ -10,6 +10,7 @@ import type { UserProfile } from '../hooks/useAuth';
 import { soundManager } from '../utils/soundManager';
 import { MARVEL_MAPS, getMarvelMap } from '../data/marvelMaps';
 import { TutorialModal } from './TutorialModal';
+import { SoundToggle } from './SoundToggle';
 import { AboutDisclaimerModal } from './AboutDisclaimerModal';
 import { AvatarPicker, MARVEL_AVATARS } from './AvatarPicker';
 import { ProfileBadge } from './ProfileBadge';
@@ -670,18 +671,21 @@ export const Lobby: React.FC<LobbyProps> = ({
                   <span className="font-display font-black text-xs sm:text-sm text-white tracking-widest">SPLENDOR</span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundManager.playModalOpen();
-                    setShowTutorial(true);
-                  }}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/35 text-amber-300 font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-sm active:scale-95 touch-manipulation min-h-[36px]"
-                  title="คู่มือวิธีเล่น MARVEL SPLENDOR"
-                >
-                  <span>📘</span>
-                  <span>วิธีเล่น</span>
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <SoundToggle compact className="min-h-[36px] rounded-xl" />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundManager.playModalOpen();
+                      setShowTutorial(true);
+                    }}
+                    className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/35 text-amber-300 font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-sm active:scale-95 touch-manipulation min-h-[36px]"
+                    title="คู่มือวิธีเล่น MARVEL SPLENDOR"
+                  >
+                    <span>📘</span>
+                    <span>วิธีเล่น</span>
+                  </button>
+                </div>
               </div>
 
               {/* ── 2. Security Clearance Code Banner (Stark Cyber Pass) ── */}
@@ -1185,8 +1189,10 @@ export const Lobby: React.FC<LobbyProps> = ({
             </span>
           </div>
 
-          {/* Top-Right Control Bar: Tutorial Guide + Profile Badge */}
+          {/* Top-Right Control Bar: Sound Toggle + Tutorial Guide + Profile Badge */}
           <div className="flex items-center gap-2">
+            <SoundToggle className="rounded-xl py-1 lg:py-1.5" />
+
             <button
               type="button"
               onClick={() => {

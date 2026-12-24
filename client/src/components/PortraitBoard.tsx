@@ -18,6 +18,7 @@ import { GameOver } from './GameOver';
 import { HeroModal } from './HeroModal';
 import { HeroRecruitVFX } from './HeroRecruitVFX';
 import { TutorialModal } from './TutorialModal';
+import { SoundToggle } from './SoundToggle';
 import { FinalRoundModal } from './FinalRoundModal';
 import { soundManager } from '../utils/soundManager';
 import { getMarvelMap } from '../data/marvelMaps';
@@ -476,6 +477,7 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
           })}
         </div>
 
+        <SoundToggle compact className="w-8 h-8 !p-0 flex-shrink-0 rounded-lg" />
         <button
           type="button"
           onClick={() => {
@@ -580,7 +582,7 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
 
       {/* 3. SPECIAL TILES & LOCATIONS (compact single horizontal strip) */}
       <section className="relative z-10 px-1.5 py-1 bg-black/45 border-b border-white/10 flex-shrink-0">
-        <div className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex items-center gap-1 pr-5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {/* Gauntlet */}
           <div className="flex-shrink-0 h-11 px-2 rounded-lg bg-gradient-to-br from-amber-700/80 to-amber-950/90 border border-yellow-300/70 flex flex-col justify-between py-1">
             <div className="flex items-center gap-1 text-[9px] font-black text-yellow-200 leading-none">
@@ -677,6 +679,17 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
             );
           })}
         </div>
+        {board.availableGuardians.length >= 2 && (
+          <div
+            className="pointer-events-none absolute top-0 right-0 bottom-0 w-7 z-20 flex items-center justify-end pr-1"
+            style={{
+              background: 'linear-gradient(90deg, rgba(7,9,19,0) 0%, rgba(7,9,19,0.92) 72%, rgba(7,9,19,1) 100%)',
+            }}
+            aria-hidden="true"
+          >
+            <span className="text-yellow-300/80 text-xs font-black leading-none animate-pulse">›</span>
+          </div>
+        )}
       </section>
 
       {/* 4. CENTER: 3 Card Tiers (NO vertical scroll — fills remaining viewport!) */}

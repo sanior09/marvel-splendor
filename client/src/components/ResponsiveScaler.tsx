@@ -207,7 +207,7 @@ export const ResponsiveScaler: React.FC<ResponsiveScalerProps> = ({
     <div
       ref={containerRef}
       onWheel={handleWheel}
-      className="w-screen h-screen overflow-hidden flex items-center justify-center bg-[#07080f] select-none touch-none overscroll-none relative"
+      className="w-full h-full overflow-hidden flex items-center justify-center bg-[#07080f] select-none touch-none overscroll-none relative"
       style={{
         overscrollBehavior: 'none',
         touchAction: 'none',

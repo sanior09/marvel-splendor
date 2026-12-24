@@ -2,7 +2,7 @@
 //  CardSlot.tsx — Marvel Collectible Character Card Display
 // ============================================================
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import type { Card, Player, CrystalColor } from '@shared/types/game.types';
 import { ALL_CRYSTAL_COLORS } from '@shared/types/game.types';
 import { soundManager } from '../utils/soundManager';
@@ -101,12 +101,24 @@ export const CardSlot: React.FC<CardSlotProps> = ({
 }) => {
   const [showMobileActions, setShowMobileActions] = useState<boolean>(false);
   const [hoverDismissed, setHoverDismissed] = useState<boolean>(false);
+  const prevCardIdRef = useRef<string | null>(card?.id ?? null);
 
-  // Reset overlay state whenever a new card is dealt into this slot
+  // Dismiss overlay & suppress stale hover whenever a replacement card is dealt into this slot
   useEffect(() => {
-    setShowMobileActions(false);
-    setHoverDismissed(false);
+    const nextId = card?.id ?? null;
+    if (prevCardIdRef.current !== null && prevCardIdRef.current !== nextId) {
+      setShowMobileActions(false);
+      setHoverDismissed(true);
+    }
+    prevCardIdRef.current = nextId;
   }, [card?.id]);
+
+  // Ensure tap actions close when turn ends
+  useEffect(() => {
+    if (!isMyTurn) {
+      setShowMobileActions(false);
+    }
+  }, [isMyTurn]);
 
   // Empty slot
   if (!card) {
@@ -317,6 +329,7 @@ export const CardSlot: React.FC<CardSlotProps> = ({
                 onClick={(e) => {
                   e.stopPropagation();
                   setShowMobileActions(false);
+                  setHoverDismissed(true);
                   onBuy(card.id);
                 }}
                 disabled={!canAfford}
@@ -341,6 +354,7 @@ export const CardSlot: React.FC<CardSlotProps> = ({
                 onClick={(e) => {
                   e.stopPropagation();
                   setShowMobileActions(false);
+                  setHoverDismissed(true);
                   soundManager.playCardReserve();
                   onReserve(card.id);
                 }}
