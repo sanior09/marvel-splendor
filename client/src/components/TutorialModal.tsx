@@ -12,6 +12,8 @@ import { soundManager } from '../utils/soundManager';
 interface TutorialModalProps {
   isOpen: boolean;
   onClose: () => void;
+  targetScore?: number;
+  playerCount?: number;
 }
 
 interface TutorialStep {
@@ -195,14 +197,53 @@ const TUTORIAL_STEPS: TutorialStep[] = [
   },
 ];
 
-export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose }) => {
+export const TutorialModal: React.FC<TutorialModalProps> = ({
+  isOpen,
+  onClose,
+  targetScore = 16,
+  playerCount,
+}) => {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
 
   if (!isOpen) return null;
 
-  const currentStep = TUTORIAL_STEPS[currentStepIndex]!;
+  const steps: TutorialStep[] = TUTORIAL_STEPS.map((s) => {
+    if (s.stepNumber === 1) {
+      return {
+        ...s,
+        bullets: s.bullets.map((b, i) => {
+          if (i === 0) {
+            return { ...b, title: `สะสมให้ครบ ${targetScore} แต้ม (Infinity Points)` };
+          }
+          if (i === 2 && playerCount) {
+            return {
+              ...b,
+              desc: `ได้รับทันทีเมื่อคุณซื้อการ์ดระดับ 3 (Tier 3) ใบแรกของคุณ (รอบนี้มีทั้งหมด ${playerCount} ก้อน ตามจำนวนผู้เล่น)`,
+            };
+          }
+          return b;
+        }),
+      };
+    }
+    if (s.stepNumber === 6) {
+      return {
+        ...s,
+        bullets: s.bullets.map((b, i) =>
+          i === 0
+            ? {
+                ...b,
+                desc: `เมื่อมีผู้เล่นมี ${targetScore} คะแนนขึ้นไป + มีโบนัสครบ 5 สี + ถือ Time Stone สีเขียว จะกระตุ้นรอบสุดท้าย`,
+              }
+            : b,
+        ),
+      };
+    }
+    return s;
+  });
+
+  const currentStep = steps[currentStepIndex]!;
   const isFirst = currentStepIndex === 0;
-  const isLast = currentStepIndex === TUTORIAL_STEPS.length - 1;
+  const isLast = currentStepIndex === steps.length - 1;
 
   const handleNext = () => {
     if (isLast) {
@@ -225,7 +266,11 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose })
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-fade-in select-none">
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-[#060810]/95 backdrop-blur-md animate-fade-in select-none"
+      role="dialog"
+      aria-modal="true"
+    >
       {/* Outer Roblox-style tactile card */}
       <div className="relative w-full max-w-xl bg-gradient-to-b from-neutral-900 via-slate-950 to-neutral-950 border-2 border-yellow-400/50 rounded-3xl shadow-[0_0_50px_rgba(234,179,8,0.25)] overflow-hidden flex flex-col max-h-[92vh] font-sans antialiased">
         {/* Top Header Bar */}
@@ -350,7 +395,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose })
             className={[
               'px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all shadow',
               isFirst
-                ? 'opacity-30 cursor-not-allowed text-white/40 bg-white/5 border border-white/5'
+                ? 'opacity-60 cursor-not-allowed text-slate-400 bg-white/5 border border-white/10'
                 : 'text-white hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 cursor-pointer active:scale-95',
             ].join(' ')}
           >

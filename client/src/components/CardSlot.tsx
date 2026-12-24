@@ -2,7 +2,7 @@
 //  CardSlot.tsx — Marvel Collectible Character Card Display
 // ============================================================
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import type { Card, Player, CrystalColor } from '@shared/types/game.types';
 import { ALL_CRYSTAL_COLORS } from '@shared/types/game.types';
 import { soundManager } from '../utils/soundManager';
@@ -99,6 +99,15 @@ export const CardSlot: React.FC<CardSlotProps> = ({
   isReserved = false,
   isHidden = false,
 }) => {
+  const [showMobileActions, setShowMobileActions] = useState<boolean>(false);
+  const [hoverDismissed, setHoverDismissed] = useState<boolean>(false);
+
+  // Reset overlay state whenever a new card is dealt into this slot
+  useEffect(() => {
+    setShowMobileActions(false);
+    setHoverDismissed(false);
+  }, [card?.id]);
+
   // Empty slot
   if (!card) {
     return (
@@ -123,11 +132,13 @@ export const CardSlot: React.FC<CardSlotProps> = ({
   const { canAfford, goldNeeded } = computeAffordability(card, currentPlayer);
   const canReserve = !isReserved && currentPlayer.reservedCards.length < 3;
   const nonZeroCosts = ALL_CRYSTAL_COLORS.filter((c) => (card.cost[c] ?? 0) > 0);
-  const [showMobileActions, setShowMobileActions] = useState<boolean>(false);
   const stoneEffect = STONE_EFFECTS[card.bonusColor] ?? STONE_EFFECTS.ruby;
 
   return (
-    <div className="relative group select-none">
+    <div
+      className="relative group select-none"
+      onMouseLeave={() => setHoverDismissed(false)}
+    >
       {/* ── Under-Card Ambient Glow Beam (แสงนีออนสะท้อนใต้การ์ดตามสีเหรียญ) ── */}
       <div
         className="absolute -bottom-2 inset-x-2 h-4 rounded-full blur-md opacity-65 group-hover:opacity-100 group-hover:h-5 group-hover:-bottom-2.5 transition-all duration-300 pointer-events-none z-0"
@@ -276,24 +287,28 @@ export const CardSlot: React.FC<CardSlotProps> = ({
         <div
           className={[
             'absolute inset-x-0 bottom-0 flex flex-col transition-all duration-150 z-30 shadow-2xl bg-black/95 backdrop-blur-md border-t border-white/20',
-            showMobileActions ? 'opacity-100 pointer-events-auto' : 'opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto',
+            showMobileActions
+              ? 'opacity-100 pointer-events-auto'
+              : hoverDismissed
+              ? 'opacity-0 pointer-events-none'
+              : 'opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto',
           ].join(' ')}
         >
           <div className="px-1.5 py-0.5 flex items-center justify-between text-yellow-300 font-extrabold text-[10px] tracking-wider bg-white/5 border-b border-white/10">
             <span className="truncate flex-1 text-center" title={card.name}>{card.name}</span>
-            {showMobileActions && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setShowMobileActions(false);
-                }}
-                className="text-white/60 hover:text-white px-1 text-xs leading-none"
-                title="ปิด (Close)"
-              >
-                ✕
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowMobileActions(false);
+                setHoverDismissed(true);
+              }}
+              className="text-white/70 hover:text-white px-1 text-xs leading-none cursor-pointer"
+              title="ปิด (Close)"
+              aria-label="ปิด"
+            >
+              ✕
+            </button>
           </div>
           <div className="flex">
             {onBuy && (

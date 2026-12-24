@@ -639,9 +639,9 @@ export const Lobby: React.FC<LobbyProps> = ({
             }}
           />
 
-          <div className="relative z-10 w-full max-w-[480px] pt-1 sm:pt-2 pb-8">
+          <div className="relative z-10 w-full max-w-[520px] pt-1 sm:pt-2 pb-6">
             <div
-              className="rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 w-full space-y-3 sm:space-y-3.5 border border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(245,158,11,0.12)] relative overflow-hidden"
+              className="rounded-2xl sm:rounded-3xl p-3 sm:p-4 w-full space-y-2.5 sm:space-y-3 border border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(245,158,11,0.12)] relative overflow-hidden"
               style={{
                 background: 'linear-gradient(165deg, rgba(16, 22, 42, 0.97) 0%, rgba(8, 11, 22, 0.99) 100%)',
               }}
@@ -700,9 +700,9 @@ export const Lobby: React.FC<LobbyProps> = ({
                 </div>
 
                 <div className="flex items-center justify-center gap-2.5 my-1">
-                  <div className="bg-black/75 border border-red-500/40 rounded-xl px-4 py-1.5 flex items-center shadow-inner">
+                  <div className="bg-black/75 border border-amber-400/50 rounded-xl px-4 py-1.5 flex items-center shadow-inner">
                     <span
-                      className="font-mono font-black text-2xl sm:text-3xl text-red-400 tracking-[0.28em] drop-shadow-[0_0_10px_rgba(239,68,68,0.6)] select-all"
+                      className="font-mono font-black text-2xl sm:text-3xl text-amber-300 tracking-[0.28em] drop-shadow-[0_0_10px_rgba(245,158,11,0.5)] select-all"
                     >
                       {currentRoom.roomId}
                     </span>
@@ -732,12 +732,12 @@ export const Lobby: React.FC<LobbyProps> = ({
               {/* ── 3. Mission Parameters Bento (Map & Target Score) ── */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {/* Map Card */}
-                <div className="rounded-xl p-2.5 bg-white/[0.03] border border-white/10 flex items-center justify-between shadow-sm">
-                  <div className="flex items-center gap-2 min-w-0">
+                <div className="rounded-xl p-2.5 bg-white/[0.03] border border-white/10 flex items-center justify-between gap-2 shadow-sm">
+                  <div className="flex items-center gap-2 min-w-0 flex-1">
                     <span className="text-xl shrink-0">{roomMap.icon}</span>
                     <div className="min-w-0">
                       <div className="text-[9px] text-white/50 uppercase font-mono tracking-wider">สมรภูมิรบ</div>
-                      <div className="text-xs font-bold text-white truncate">{roomMap.name}</div>
+                      <div className="text-xs font-bold text-white leading-snug">{roomMap.name}</div>
                     </div>
                   </div>
                   <span className="text-[9px] bg-red-600/80 text-white font-mono px-1.5 py-0.5 rounded-md uppercase tracking-wider font-bold shrink-0">
@@ -1346,7 +1346,7 @@ export const Lobby: React.FC<LobbyProps> = ({
                   spellCheck={false}
                   placeholder={userProfile?.username ? userProfile.username : 'ระบุชื่อฮีโร่ของคุณ...'}
                   className={`w-full px-3 py-1.5 lg:py-2 rounded-xl bg-black/45 border text-sm text-white placeholder-slate-500 focus:outline-none transition-all font-['Prompt',sans-serif] ${
-                    error
+                    error && !playerName.trim()
                       ? 'border-red-500 ring-2 ring-red-500/40 bg-red-950/25'
                       : 'border-white/10 focus:border-amber-400/80 focus:ring-2 focus:ring-amber-400/20'
                   }`}
@@ -1437,6 +1437,7 @@ export const Lobby: React.FC<LobbyProps> = ({
                       onClick={() => {
                         soundManager.playButtonClick();
                         setActiveTab(tab);
+                        setError('');
                       }}
                       className={`py-1.5 px-1 rounded-lg text-center transition-all duration-200 cursor-pointer flex flex-col items-center justify-center min-h-[38px] ${
                         isActive
@@ -1513,12 +1514,9 @@ export const Lobby: React.FC<LobbyProps> = ({
                       </span>
                     </div>
 
-                    {/* Quick Team Formation Presets Bar */}
-                    <div
-                      className="flex items-center gap-1 overflow-x-auto pb-0.5 scrollbar-none touch-pan-x"
-                      style={{ WebkitOverflowScrolling: 'touch' }}
-                    >
-                      <span className="text-[9.5px] font-mono text-slate-400 shrink-0">จัดทีมด่วน:</span>
+                    {/* Quick Team Formation Presets Bar (wraps cleanly on 390px mobile) */}
+                    <div className="flex flex-wrap items-center gap-1 pb-0.5">
+                      <span className="text-[9.5px] font-mono text-slate-300 shrink-0">จัดทีมด่วน:</span>
                       {[
                         { label: 'อเวนเจอร์ส', icon: '🛡️', bots: ['Tony Stark AI', 'Captain America', 'Thor Odinson'] },
                         { label: 'วายร้าย', icon: '👑', bots: ['Doctor Doom', 'Loki', 'Thanos Bot'] },
@@ -1539,7 +1537,7 @@ export const Lobby: React.FC<LobbyProps> = ({
                             });
                             setCustomBotSlots({});
                           }}
-                          className="px-2 py-0.5 rounded-lg bg-white/[0.04] hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[10px] text-slate-300 hover:text-amber-200 transition-all cursor-pointer whitespace-nowrap flex items-center gap-1 shrink-0 active:scale-95"
+                          className="px-2 py-1 rounded-lg bg-white/[0.04] hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[10px] text-slate-200 hover:text-amber-200 transition-all cursor-pointer whitespace-nowrap flex items-center gap-1 shrink-0 active:scale-95"
                         >
                           <span>{preset.icon}</span>
                           <span className="font-['Prompt'] font-medium">{preset.label}</span>
@@ -1549,7 +1547,7 @@ export const Lobby: React.FC<LobbyProps> = ({
                         type="button"
                         onClick={handleRandomizeAllBots}
                         title="สุ่มคู่ต่อสู้ใหม่ทั้งทีม"
-                        className="px-2 py-0.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/25 border border-amber-400/30 text-[10px] text-amber-300 transition-all cursor-pointer whitespace-nowrap flex items-center gap-1 shrink-0 ml-auto active:scale-95"
+                        className="px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-[10px] text-amber-200 transition-all cursor-pointer whitespace-nowrap flex items-center gap-1 shrink-0 sm:ml-auto active:scale-95"
                       >
                         <span>🎲</span>
                         <span className="font-['Prompt'] font-bold">สุ่มทั้งทีม</span>
@@ -2077,7 +2075,7 @@ export const Lobby: React.FC<LobbyProps> = ({
                     <h4 className="font-sans font-bold text-sm lg:text-base text-white leading-tight">
                       {currentMap.name}
                     </h4>
-                    <p className="text-[10px] text-slate-300/80 truncate leading-tight pt-0.5 font-sans">
+                    <p className="text-[10px] text-slate-200/85 line-clamp-2 leading-snug pt-0.5 font-sans">
                       {currentMap.subtitle} — {currentMap.description}
                     </p>
                   </div>
@@ -2131,7 +2129,7 @@ export const Lobby: React.FC<LobbyProps> = ({
                 </span>
               </div>
               <span className="text-[9px] lg:text-[10px] font-['Prompt',sans-serif] text-emerald-400/90 tracking-wider bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full font-bold">
-                {botCount + 1} ผู้เล่นในเกม
+                {activeTab === 'solo' ? `${botCount + 1} ผู้เล่นในเกม` : 'รองรับ 2–4 ผู้เล่น'}
               </span>
             </div>
 
@@ -2231,15 +2229,16 @@ export const Lobby: React.FC<LobbyProps> = ({
         {selectingBotSlot !== null && (
           <div
             className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-center justify-center p-3 sm:p-4 animate-fadeIn"
+            role="dialog"
+            aria-modal="true"
             onClick={() => setSelectingBotSlot(null)}
           >
             <div
-              className="w-full max-w-2xl bg-gradient-to-b from-[#111827] via-[#0d121c] to-[#080b12] border border-amber-400/40 rounded-3xl p-4 sm:p-6 shadow-[0_0_50px_rgba(245,158,11,0.25)] space-y-4 max-h-[85vh] overflow-y-auto overscroll-contain touch-pan-y"
-              style={{ WebkitOverflowScrolling: 'touch' }}
+              className="w-full max-w-2xl bg-gradient-to-b from-[#111827] via-[#0d121c] to-[#080b12] border border-amber-400/40 rounded-3xl p-4 sm:p-5 shadow-[0_0_50px_rgba(245,158,11,0.25)] max-h-[85vh] flex flex-col overflow-hidden gap-3"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Header */}
-              <div className="flex items-center justify-between pb-3 border-b border-white/10">
+              {/* Header (pinned) */}
+              <div className="flex items-center justify-between pb-2.5 border-b border-white/10 shrink-0">
                 <div className="flex items-center gap-3">
                   <span className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-lg shadow">
                     ⚡
@@ -2256,14 +2255,15 @@ export const Lobby: React.FC<LobbyProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectingBotSlot(null)}
-                  className="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm cursor-pointer transition-all"
+                  className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 hover:text-white flex items-center justify-center text-sm cursor-pointer transition-all"
+                  aria-label="ปิด"
                 >
                   ✕
                 </button>
               </div>
 
-              {/* Grid of Characters */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
+              {/* Scrollable Grid of Characters */}
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y pr-1 grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5" style={{ WebkitOverflowScrolling: 'touch' }}>
                 {POPULAR_MARVEL_BOTS.map((bot) => {
                   const isSelected = botNames[selectingBotSlot] === bot.name && !customBotSlots[selectingBotSlot];
                   const botAvatarSrc = resolveMarvelAvatar(bot.name, bot.avatarUrl);
@@ -2298,9 +2298,11 @@ export const Lobby: React.FC<LobbyProps> = ({
                           <span className="text-sm font-bold text-white group-hover:text-amber-300 truncate">
                             {bot.name}
                           </span>
-                          <span className="text-xs shrink-0">{bot.avatar}</span>
+                          <span className="text-xs shrink-0 w-5 h-5 rounded-full bg-white/15 flex items-center justify-center">
+                            {bot.avatar}
+                          </span>
                         </div>
-                        <p className="text-[10px] text-slate-400 truncate leading-tight pt-0.5 font-['Prompt']">
+                        <p className="text-[10px] text-slate-300 truncate leading-tight pt-0.5 font-['Prompt']">
                           {bot.desc}
                         </p>
                         {(() => {
@@ -2318,8 +2320,8 @@ export const Lobby: React.FC<LobbyProps> = ({
                 })}
               </div>
 
-              {/* Or Custom Name Field */}
-              <div className="p-3.5 rounded-2xl bg-black/40 border border-white/10 space-y-2">
+              {/* Pinned Custom Name Field (always visible without scrolling!) */}
+              <div className="p-3 rounded-2xl bg-black/50 border border-white/10 space-y-2 shrink-0">
                 <label className="text-[11px] font-mono text-amber-300 font-bold uppercase tracking-wider block">
                   ✍️ หรือกำหนดชื่อบอทเอง (Custom AI Identity)
                 </label>
@@ -2333,7 +2335,7 @@ export const Lobby: React.FC<LobbyProps> = ({
                     }}
                     placeholder="พิมพ์ชื่อฮีโร่หรือวายร้ายที่ต้องการ..."
                     maxLength={20}
-                    className="flex-1 bg-neutral-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+                    className="flex-1 bg-neutral-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400"
                   />
                   <button
                     type="button"
@@ -2344,7 +2346,7 @@ export const Lobby: React.FC<LobbyProps> = ({
                         setSelectingBotSlot(null);
                       }
                     }}
-                    className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer transition-all shadow"
+                    className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer transition-all shadow min-h-[36px]"
                   >
                     ยืนยัน
                   </button>

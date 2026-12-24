@@ -2,7 +2,7 @@
 //  GemBank.tsx — Infinity Stones & S.H.I.E.L.D. Supply Bank
 // ============================================================
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import type { CrystalColor, CrystalPool, Player } from '@shared/types/game.types';
 import { ALL_CRYSTAL_COLORS, BANK_STONE_COLORS } from '@shared/types/game.types';
 import { GemToken } from './GemToken';
@@ -35,6 +35,21 @@ export const GemBank: React.FC<GemBankProps> = ({
 }) => {
   const [selected, setSelected] = useState<CrystalColor[]>([]);
   const [mode, setMode] = useState<'idle' | 'take3' | 'take2'>('idle');
+  const selectedRef = useRef<CrystalColor[]>([]);
+  const modeRef = useRef<'idle' | 'take3' | 'take2'>('idle');
+
+  const syncSelection = (nextSelected: CrystalColor[], nextMode: 'idle' | 'take3' | 'take2'): void => {
+    selectedRef.current = nextSelected;
+    modeRef.current = nextMode;
+    setSelected(nextSelected);
+    setMode(nextMode);
+  };
+
+  useEffect(() => {
+    if (!isMyTurn && selectedRef.current.length > 0) {
+      syncSelection([], 'idle');
+    }
+  }, [isMyTurn]);
 
   const totalInHand =
     ALL_CRYSTAL_COLORS.reduce((sum, c) => sum + (currentPlayer.crystals[c] ?? 0), 0) +
@@ -42,59 +57,61 @@ export const GemBank: React.FC<GemBankProps> = ({
 
   const handleGemClick = (color: CrystalColor): void => {
     if (!isMyTurn || color === 'gold' || !BANK_STONE_COLORS.includes(color)) return;
+    if ((bank[color] ?? 0) <= 0) return;
 
-    if (mode === 'idle') {
+    const currSelected = selectedRef.current;
+    const currMode = modeRef.current;
+
+    if (currMode === 'idle') {
       soundManager.playGemClick(color);
-      if (bank[color] >= 4 && selected.length === 0) {
-        setMode('take2');
-        setSelected([color]);
-      } else {
-        setMode('take3');
-        setSelected([color]);
-      }
+      syncSelection([color], bank[color] >= 4 ? 'take2' : 'take3');
       return;
     }
 
-    if (mode === 'take2') {
-      if (selected[0] === color && bank[color] >= 4) {
-        soundManager.playGemCollect();
-        onTake2Gems(color);
-        reset();
+    if (currMode === 'take2') {
+      if (currSelected[0] === color) {
+        if (bank[color] >= 4) {
+          soundManager.playGemCollect();
+          onTake2Gems(color);
+          syncSelection([], 'idle');
+        } else {
+          soundManager.playGemDeselect();
+          syncSelection([], 'idle');
+        }
       } else {
+        // Keep the first gem and transition smoothly into picking 3 distinct gems
         soundManager.playGemClick(color);
-        setMode('take3');
-        setSelected([color]);
+        syncSelection([currSelected[0], color], 'take3');
       }
       return;
     }
 
-    if (mode === 'take3') {
-      if (selected.includes(color)) {
+    if (currMode === 'take3') {
+      if (currSelected.includes(color)) {
         soundManager.playGemDeselect();
-        setSelected(selected.filter((c) => c !== color));
-        if (selected.length === 1) setMode('idle');
+        const filtered = currSelected.filter((c) => c !== color);
+        syncSelection(filtered, filtered.length === 0 ? 'idle' : 'take3');
         return;
       }
-      if (selected.length < 3) {
-        const newSelected = [...selected, color] as CrystalColor[];
-        setSelected(newSelected);
+      if (currSelected.length < 3) {
+        const newSelected = [...currSelected, color] as CrystalColor[];
         if (newSelected.length === 3) {
           soundManager.playGemCollect();
           onTake3Gems(newSelected as [CrystalColor, CrystalColor, CrystalColor]);
-          reset();
+          syncSelection([], 'idle');
         } else {
           soundManager.playGemClick(color);
+          syncSelection(newSelected, 'take3');
         }
       }
     }
   };
 
   const reset = (): void => {
-    if (selected.length > 0) {
+    if (selectedRef.current.length > 0) {
       soundManager.playButtonClick();
     }
-    setSelected([]);
-    setMode('idle');
+    syncSelection([], 'idle');
   };
 
   const hint = !isMyTurn

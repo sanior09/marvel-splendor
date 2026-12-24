@@ -462,11 +462,11 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
                     <span>{(p.name || '?').slice(0, 1).toUpperCase()}</span>
                   )}
                 </div>
-                <div className="min-w-0 flex-1 text-left leading-none">
-                  <div className="text-[9.5px] font-bold truncate text-white">
+                <div className="min-w-0 flex-1 text-left leading-tight">
+                  <div className="text-[10px] font-bold truncate text-white leading-[1.35]">
                     {isMe ? 'ฉัน' : p.name}
                   </div>
-                  <div className="flex items-center gap-1 mt-0.5 text-[9px] font-num">
+                  <div className="flex items-center gap-1 text-[9px] font-num leading-tight">
                     <span className="font-black text-yellow-300">{p.score}P</span>
                     <span className="text-white/55">💎{pGems}</span>
                   </div>
@@ -482,8 +482,9 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
             soundManager.playModalOpen();
             setShowTutorial(true);
           }}
-          className="w-7 h-7 flex-shrink-0 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-xs text-yellow-300"
+          className="w-8 h-8 flex-shrink-0 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-xs font-bold text-yellow-300 active:scale-95"
           title="วิธีเล่น"
+          aria-label="วิธีเล่น"
         >
           ?
         </button>
@@ -493,8 +494,9 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
             soundManager.playButtonClick();
             onLeave();
           }}
-          className="w-7 h-7 flex-shrink-0 rounded-lg bg-red-500/20 border border-red-400/40 flex items-center justify-center text-xs text-red-200"
+          className="w-8 h-8 flex-shrink-0 rounded-lg bg-red-500/20 border border-red-400/40 flex items-center justify-center text-xs font-bold text-red-200 active:scale-95"
           title="ออกจากห้อง"
+          aria-label="ออกจากห้อง"
         >
           ✕
         </button>
@@ -568,7 +570,7 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
                 soundManager.playButtonClick();
                 setSelectedGems([]);
               }}
-              className="text-white/80 font-bold ml-2 underline"
+              className="px-2.5 py-1 rounded-md bg-white/10 text-white font-bold ml-2 shrink-0 active:scale-95"
             >
               ยกเลิก
             </button>
@@ -796,7 +798,7 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
               setHeroModalColor('all');
               setHeroModalPlayer(myPlayer);
             }}
-            className="flex-shrink-0 px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-400 text-black text-[10px] font-black shadow"
+            className="flex-shrink-0 px-3 py-1.5 min-h-[30px] rounded-lg bg-gradient-to-r from-amber-500 to-yellow-400 text-black text-[10.5px] font-black shadow active:scale-95"
           >
             คลังการ์ด ({myPlayer.ownedCards.length})
           </button>
@@ -812,7 +814,9 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
 
         return (
           <div
-            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end justify-center p-3"
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end justify-center p-3"
+            role="dialog"
+            aria-modal="true"
             onClick={() => setSelectedCard(null)}
           >
             <div
@@ -854,7 +858,8 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
                     <button
                       type="button"
                       onClick={() => setSelectedCard(null)}
-                      className="text-white/60 hover:text-white text-sm"
+                      className="w-8 h-8 -mt-1 -mr-1 rounded-lg bg-white/10 hover:bg-white/20 text-white/80 hover:text-white flex items-center justify-center text-sm shrink-0"
+                      aria-label="ปิด"
                     >
                       ✕
                     </button>
@@ -900,7 +905,7 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
                   type="button"
                   disabled={!isMyTurn || !canAfford}
                   onClick={() => handleBuyCard(card.id)}
-                  className="py-2 rounded-xl bg-emerald-500 disabled:bg-slate-700 disabled:text-white/40 text-black font-black text-xs shadow"
+                  className="py-2.5 min-h-[42px] rounded-xl bg-emerald-500 disabled:bg-slate-700 disabled:text-white/40 text-black font-black text-xs shadow active:scale-95"
                 >
                   ซื้อฮีโร่
                 </button>
@@ -909,7 +914,7 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
                     type="button"
                     disabled={!isMyTurn || !canReserve}
                     onClick={() => handleReserveCard(card.id)}
-                    className="py-2 rounded-xl bg-amber-400 disabled:bg-slate-700 disabled:text-white/40 text-black font-black text-xs shadow"
+                    className="py-2.5 min-h-[42px] rounded-xl bg-amber-400 disabled:bg-slate-700 disabled:text-white/40 text-black font-black text-xs shadow active:scale-95"
                   >
                     จองการ์ด
                   </button>
@@ -917,7 +922,7 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
                   <button
                     type="button"
                     onClick={() => setSelectedCard(null)}
-                    className="py-2 rounded-xl bg-white/10 text-white font-bold text-xs"
+                    className="py-2.5 min-h-[42px] rounded-xl bg-white/10 text-white font-bold text-xs active:scale-95"
                   >
                     ปิด
                   </button>
@@ -992,7 +997,12 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
         />
       )}
 
-      <TutorialModal isOpen={showTutorial} onClose={() => setShowTutorial(false)} />
+      <TutorialModal
+        isOpen={showTutorial}
+        onClose={() => setShowTutorial(false)}
+        targetScore={state.targetScore ?? 16}
+        playerCount={players.length}
+      />
 
       {showFinalRoundModal && state.winTriggeredBy !== null && (() => {
         const triggerPlayer = players.find((p) => p.id === state.winTriggeredBy);

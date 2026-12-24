@@ -149,7 +149,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ auth, onContinueAsGues
           {/* Feature Highlights Bento Box — Desktop Only (Left Column) */}
           <div className="hidden lg:grid grid-cols-3 gap-3 w-full max-w-lg pt-2 text-left">
             {/* Card 1: Mind/Reality Stone Radiant Gold */}
-            <div className="group relative overflow-hidden p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:border-amber-400/70 hover:bg-amber-950/20 hover:shadow-[0_0_30px_rgba(245,158,11,0.35),inset_0_0_20px_rgba(245,158,11,0.15)] cursor-pointer">
+            <div className="group relative overflow-hidden p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md transition-all duration-300 hover:border-amber-400/50">
               <div className="absolute -top-10 -right-10 w-24 h-24 rounded-full bg-amber-400/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
               <div className="flex items-center justify-between">
                 <div className="text-amber-400 group-hover:text-amber-300 font-bold text-lg font-['Montserrat',sans-serif] transition-colors drop-shadow-[0_0_8px_rgba(245,158,11,0.3)] group-hover:drop-shadow-[0_0_12px_rgba(245,158,11,0.8)]">
@@ -163,7 +163,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ auth, onContinueAsGues
             </div>
 
             {/* Card 2: Space Stone Radiant Cyan */}
-            <div className="group relative overflow-hidden p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:border-cyan-400/70 hover:bg-cyan-950/20 hover:shadow-[0_0_30px_rgba(6,182,212,0.35),inset_0_0_20px_rgba(6,182,212,0.15)] cursor-pointer">
+            <div className="group relative overflow-hidden p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md transition-all duration-300 hover:border-cyan-400/50">
               <div className="absolute -top-10 -right-10 w-24 h-24 rounded-full bg-cyan-400/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
               <div className="flex items-center justify-between">
                 <div className="text-cyan-400 group-hover:text-cyan-200 font-bold text-lg font-['Montserrat',sans-serif] transition-colors drop-shadow-[0_0_8px_rgba(6,182,212,0.3)] group-hover:drop-shadow-[0_0_12px_rgba(6,182,212,0.8)]">
@@ -177,7 +177,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ auth, onContinueAsGues
             </div>
 
             {/* Card 3: Time Stone Radiant Emerald */}
-            <div className="group relative overflow-hidden p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:border-emerald-400/70 hover:bg-emerald-950/20 hover:shadow-[0_0_30px_rgba(16,185,129,0.35),inset_0_0_20px_rgba(16,185,129,0.15)] cursor-pointer">
+            <div className="group relative overflow-hidden p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md transition-all duration-300 hover:border-emerald-400/50">
               <div className="absolute -top-10 -right-10 w-24 h-24 rounded-full bg-emerald-400/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
               <div className="flex items-center justify-between">
                 <div className="text-emerald-400 group-hover:text-emerald-200 font-bold text-lg font-['Montserrat',sans-serif] transition-colors drop-shadow-[0_0_8px_rgba(16,185,129,0.3)] group-hover:drop-shadow-[0_0_12px_rgba(16,185,129,0.8)]">

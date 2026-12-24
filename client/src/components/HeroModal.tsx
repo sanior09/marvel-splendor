@@ -87,15 +87,19 @@ export const HeroModal: React.FC<HeroModalProps> = ({
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-1 sm:p-2 md:p-4">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-1 sm:p-2 md:p-4"
+      role="dialog"
+      aria-modal="true"
+    >
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/85 backdrop-blur-md transition-opacity"
+        className="absolute inset-0 bg-black/85 backdrop-blur-md"
         onClick={handleClose}
       />
 
       {/* Modal Container */}
-      <div className="relative glass-strong rounded-xl sm:rounded-2xl border border-white/20 shadow-[0_0_60px_rgba(0,0,0,0.9)] max-w-5xl w-full max-h-[98vh] sm:max-h-[95vh] flex flex-col overflow-hidden animate-slide-up z-10 bg-slate-950/95">
+      <div className="relative glass-strong rounded-xl sm:rounded-2xl border border-white/20 shadow-[0_0_60px_rgba(0,0,0,0.9)] max-w-5xl w-full max-h-[98vh] sm:max-h-[95vh] flex flex-col overflow-hidden z-10 bg-slate-950/95">
         {/* Compact Modal Header */}
         <header className="px-2.5 sm:px-4 py-1.5 border-b border-white/10 flex items-center justify-between bg-gradient-to-r from-red-950/60 via-purple-950/40 to-slate-950 shrink-0 gap-2">
           {/* Left: Title + Player + Core Stats */}
@@ -144,13 +148,13 @@ export const HeroModal: React.FC<HeroModalProps> = ({
           </button>
         </header>
 
-        {/* Tokens in Hand Bar (เหรียญมณีในมือของผู้เล่นคนนี้) */}
-        <div className="px-2 sm:px-4 py-1 bg-black/60 border-b border-white/10 flex items-center justify-between gap-1 sm:gap-2 overflow-x-auto no-scrollbar shrink-0">
-          <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-white/70 whitespace-nowrap shrink-0">
+        {/* Tokens in Hand Bar (wraps cleanly on 390px mobile — zero right clipping) */}
+        <div className="px-2 sm:px-4 py-1.5 bg-black/60 border-b border-white/10 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-white/75 whitespace-nowrap shrink-0">
             <span className="text-xs">💎</span>
             <span className="font-bold">มณีในมือของ {player.name} (<span className="font-num font-black text-yellow-300">{totalTokensInHand}</span>/10):</span>
           </div>
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex flex-wrap items-center gap-1">
             {ALL_TOKENS_LIST.map((c) => {
               const count = player.crystals[c] ?? 0;
               return (
@@ -171,10 +175,10 @@ export const HeroModal: React.FC<HeroModalProps> = ({
           </div>
         </div>
 
-        {/* Unified Filter & Discount Toolbar (Single Compact Row) */}
-        <div className="px-2 sm:px-4 py-1 bg-black/40 border-b border-white/10 flex items-center justify-between gap-1.5 sm:gap-3 overflow-x-auto no-scrollbar shrink-0">
+        {/* Unified Filter & Discount Toolbar (wraps cleanly on 390px mobile) */}
+        <div className="px-2 sm:px-4 py-1.5 bg-black/40 border-b border-white/10 flex flex-wrap items-center justify-between gap-1.5 sm:gap-3 shrink-0">
           {/* Tier Filters */}
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex flex-wrap items-center gap-1">
             <button
               type="button"
               onClick={() => handleTierClick('all')}
@@ -222,7 +226,7 @@ export const HeroModal: React.FC<HeroModalProps> = ({
           </div>
 
           {/* Color Filter with Integrated Discount Bonus Count */}
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex flex-wrap items-center gap-1">
             <button
               type="button"
               onClick={() => handleColorClick('all')}
@@ -368,7 +372,7 @@ export const HeroModal: React.FC<HeroModalProps> = ({
           <button
             type="button"
             onClick={handleClose}
-            className="px-2.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold cursor-pointer transition-colors"
+            className="px-4 py-1.5 min-h-[34px] rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer transition-colors"
           >
             ปิด
           </button>

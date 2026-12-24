@@ -23,7 +23,11 @@ export const AboutDisclaimerModal: React.FC<AboutDisclaimerModalProps> = ({
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 select-none">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 select-none"
+      role="dialog"
+      aria-modal="true"
+    >
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/85 backdrop-blur-md transition-opacity"

@@ -723,7 +723,12 @@ const LandscapeBoard: React.FC<BoardProps> = ({
         )}
 
         {/* Interactive Roblox-Style Tutorial Modal */}
-        <TutorialModal isOpen={showTutorial} onClose={() => setShowTutorial(false)} />
+        <TutorialModal
+          isOpen={showTutorial}
+          onClose={() => setShowTutorial(false)}
+          targetScore={state.targetScore ?? 16}
+          playerCount={players.length}
+        />
 
         {/* Final Round Alert Modal — pops on every screen when winTriggeredBy first set */}
         {showFinalRoundModal && state.winTriggeredBy !== null && (() => {

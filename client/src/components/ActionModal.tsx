@@ -59,7 +59,11 @@ export const ActionModal: React.FC<ActionModalProps> = ({ player, onDropGems }) 
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 overflow-y-auto bg-black/80 backdrop-blur-md">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 overflow-y-auto bg-black/80 backdrop-blur-md"
+      role="dialog"
+      aria-modal="true"
+    >
       {/* Modal Container */}
       <div className="relative glass-strong rounded-2xl sm:rounded-3xl p-3 sm:p-5 max-w-lg w-full border border-red-500/40 shadow-[0_0_60px_rgba(230,57,70,0.25)] animate-slide-up max-h-[95vh] flex flex-col overflow-hidden bg-slate-950/95">
         {/* Header - Compact */}
@@ -100,8 +104,8 @@ export const ActionModal: React.FC<ActionModalProps> = ({ player, onDropGems }) 
                   <div className="flex items-center gap-2 min-w-0">
                     <GemToken color={color} size="sm" showCount={false} />
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-white truncate">{STONE_NAMES[color]}</div>
-                      <div className="text-[10px] text-white/50">มีอยู่ (Have): <span className="font-num font-bold text-white/80">{have}</span></div>
+                      <div className="text-[11px] font-bold text-white leading-tight break-words">{STONE_NAMES[color]}</div>
+                      <div className="text-[10px] text-white/60">มีอยู่: <span className="font-num font-bold text-white/90">{have}</span></div>
                     </div>
                   </div>
 

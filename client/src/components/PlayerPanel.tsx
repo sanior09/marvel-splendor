@@ -19,6 +19,26 @@ interface PlayerPanelProps {
   onViewCards?: (color?: CrystalColor) => void;
 }
 
+const GAUNTLET_SHORT_LABELS: Record<CrystalColor, string> = {
+  topaz: 'Mind',
+  sapphire: 'Space',
+  obsidian: 'Soul',
+  amethyst: 'Power',
+  ruby: 'Reality',
+  emerald: 'Time',
+  gold: 'Wild',
+};
+
+const THAI_COLOR_LABELS: Record<CrystalColor, string> = {
+  topaz: 'เหลือง',
+  sapphire: 'ฟ้า',
+  obsidian: 'ส้ม',
+  amethyst: 'ม่วง',
+  ruby: 'แดง',
+  emerald: 'เขียว',
+  gold: 'ทอง',
+};
+
 const GAUNTLET_BONUS_STONES: CrystalColor[] = [
   'topaz',     // Mind (Yellow)
   'sapphire',  // Space (Blue)
@@ -127,8 +147,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({
                     </span>
                   )}
                 </div>
-                <span className="text-[7.5px] uppercase tracking-tighter text-white/40 font-semibold truncate w-full text-center">
-                  {color.slice(0, 3)}
+                <span className="text-[7.5px] tracking-tight text-white/60 font-semibold truncate w-full text-center">
+                  {GAUNTLET_SHORT_LABELS[color]}
                 </span>
               </div>
             );
@@ -271,7 +291,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({
                       ? `${theme.border} ${theme.bgActive} ${theme.glow} hover:scale-105 hover:brightness-110`
                       : 'border-white/10 bg-black/40 opacity-40 hover:opacity-75',
                   ].join(' ')}
-                  title={`ไพ่ฮีโร่สี${color} (${STONE_NAMES[color]}): มี ${count} ใบ (ส่วนลดถาวร +${count}) - คลิกเพื่อเปิดดู`}
+                  title={`การ์ดฮีโร่สี${THAI_COLOR_LABELS[color]} (${STONE_NAMES[color]}): มี ${count} ใบ (ส่วนลดถาวร +${count}) — คลิกเพื่อเปิดดู`}
                 >
                   {/* Top: Gem Token Icon */}
                   <div className="w-4 h-4 flex items-center justify-center">
