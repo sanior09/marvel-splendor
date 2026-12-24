@@ -1799,24 +1799,22 @@ export const Lobby: React.FC<LobbyProps> = ({
                     </div>
                   </div>
 
-                  {/* Primary Launch Action Button (Arc Reactor Theme) */}
+                  {/* Primary Launch Action Button (Matches Neon Gold Theme) */}
                   <button
                     type="button"
                     onClick={handleSolo}
                     disabled={isLoading}
-                    className="relative group w-full py-2.5 lg:py-3 px-5 rounded-xl lg:rounded-2xl font-['Prompt',sans-serif] font-extrabold text-sm lg:text-base tracking-wide transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer active:scale-[0.98] shadow-2xl overflow-hidden mt-1.5 min-h-[44px]"
+                    className="relative group w-full py-2.5 lg:py-3 px-5 rounded-xl lg:rounded-2xl font-['Prompt',sans-serif] font-bold text-sm lg:text-base tracking-wide transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] overflow-hidden mt-1.5 min-h-[46px] hover:brightness-105"
                     style={{
                       background: isLoading
                         ? 'rgba(255, 255, 255, 0.1)'
-                        : 'linear-gradient(135deg, #f97316 0%, #ea580c 55%, #c2410c 100%)',
-                      color: isLoading ? 'rgba(255, 255, 255, 0.4)' : '#ffffff',
-                      textShadow: isLoading ? 'none' : '0 1px 3px rgba(0, 0, 0, 0.45)',
-                      boxShadow: isLoading ? 'none' : '0 10px 30px -4px rgba(234, 88, 12, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3)',
+                        : 'linear-gradient(135deg, #fde047 0%, #f59e0b 100%)',
+                      color: isLoading ? 'rgba(255, 255, 255, 0.4)' : '#0b0f19',
+                      boxShadow: isLoading ? 'none' : '0 8px 24px -6px rgba(245, 158, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5)',
                     }}
                   >
-                    <span className="text-lg group-hover:scale-125 transition-transform duration-300">⚡</span>
                     <span>เข้าสู่สมรภูมิเดี่ยว</span>
-                    <span className="text-lg group-hover:translate-x-1 transition-transform duration-300">➔</span>
+                    <span className="text-base group-hover:translate-x-1 transition-transform duration-200">➔</span>
                   </button>
                 </div>
               )}
