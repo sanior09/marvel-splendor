@@ -1804,13 +1804,14 @@ export const Lobby: React.FC<LobbyProps> = ({
                     type="button"
                     onClick={handleSolo}
                     disabled={isLoading}
-                    className="relative group w-full py-2.5 lg:py-3 px-5 rounded-xl lg:rounded-2xl font-display font-black text-sm lg:text-base tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer active:scale-[0.98] shadow-2xl overflow-hidden mt-1.5 min-h-[44px]"
+                    className="relative group w-full py-2.5 lg:py-3 px-5 rounded-xl lg:rounded-2xl font-['Prompt',sans-serif] font-extrabold text-sm lg:text-base tracking-wide transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer active:scale-[0.98] shadow-2xl overflow-hidden mt-1.5 min-h-[44px]"
                     style={{
                       background: isLoading
                         ? 'rgba(255, 255, 255, 0.1)'
-                        : 'linear-gradient(135deg, #f59e0b 0%, #ea580c 50%, #b45309 100%)',
-                      color: isLoading ? 'rgba(255, 255, 255, 0.4)' : '#05070d',
-                      boxShadow: isLoading ? 'none' : '0 10px 30px -4px rgba(234, 88, 12, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3)',
+                        : 'linear-gradient(135deg, #f97316 0%, #ea580c 55%, #c2410c 100%)',
+                      color: isLoading ? 'rgba(255, 255, 255, 0.4)' : '#ffffff',
+                      textShadow: isLoading ? 'none' : '0 1px 3px rgba(0, 0, 0, 0.45)',
+                      boxShadow: isLoading ? 'none' : '0 10px 30px -4px rgba(234, 88, 12, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3)',
                     }}
                   >
                     <span className="text-lg group-hover:scale-125 transition-transform duration-300">⚡</span>
