@@ -2102,7 +2102,7 @@ export const Lobby: React.FC<LobbyProps> = ({
                       isSelected
                         ? 'bg-amber-500/20 border-amber-400 text-white shadow-[0_0_12px_rgba(245,158,11,0.25)] font-bold'
                         : map.id === 'battleworld'
-                        ? 'bg-emerald-950/40 border-emerald-400/40 text-emerald-200 hover:bg-emerald-900/50 hover:text-white font-semibold'
+                        ? 'bg-slate-200/10 border-slate-300/40 text-slate-100 hover:bg-slate-200/20 hover:text-white font-semibold'
                         : 'bg-white/[0.03] border-white/10 text-slate-400 hover:text-white hover:bg-white/[0.06]',
                     ].join(' ')}
                   >

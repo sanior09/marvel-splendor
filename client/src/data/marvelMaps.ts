@@ -142,16 +142,16 @@ export const MARVEL_MAPS: MarvelMapDefinition[] = [
     subtitle: 'Doomstadt & Citadel of God Emperor Doom',
     realm: 'Secret Wars • Multiverse',
     icon: '👑',
-    badgeColor: 'from-emerald-500 to-slate-800',
-    accentBorder: 'border-emerald-400/60',
-    ambientColor: '#10b981',
-    imageUrl: '/images/maps/battleworld.jpg?v=1',
-    description: 'เศษเสี้ยวพหุจักรวาลที่หลอมรวมเป็นหนึ่งเดียว ภายใต้การปกครองของพระเจ้าจักรพรรดิแห่งดูม',
+    badgeColor: 'from-slate-200 to-amber-300',
+    accentBorder: 'border-slate-200/70',
+    ambientColor: '#e2e8f0',
+    imageUrl: '/images/maps/battleworld.jpg?v=2',
+    description: 'เศษเสี้ยวพหุจักรวาลสีขาวเงินที่หลอมรวมเป็นหนึ่งเดียว ภายใต้การปกครองของพระเจ้าจักรพรรดิแห่งดูม',
     bgStyle: `
-      radial-gradient(ellipse at 50% 10%, rgba(16, 185, 129, 0.24) 0%, transparent 50%),
-      radial-gradient(ellipse at 85% 75%, rgba(234, 179, 8, 0.14) 0%, transparent 45%),
-      radial-gradient(ellipse at 15% 80%, rgba(15, 23, 42, 0.35) 0%, transparent 55%),
-      radial-gradient(ellipse at 50% 50%, #071610 0%, #020504 100%)
+      radial-gradient(ellipse at 50% 10%, rgba(241, 245, 249, 0.25) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 70%, rgba(250, 204, 21, 0.14) 0%, transparent 45%),
+      radial-gradient(ellipse at 20% 80%, rgba(148, 163, 184, 0.20) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 50%, #1c2026 0%, #090b0f 100%)
     `,
   },
 ];
