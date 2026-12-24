@@ -412,6 +412,165 @@ export const HeroRecruitVFX: React.FC<HeroRecruitVFXProps> = ({
         </div>
       )}
 
+      {/* ── I. LATVERIAN EMERALD ARCANE & IRON SEAL (Doctor Doom) ── */}
+      {signature.vfxType === 'doom' && (
+        <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden">
+          {/* Emerald Arcane Lightning Arcs SVG */}
+          <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="doomArcaneGlow">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b1" />
+                <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b2" />
+                <feMerge>
+                  <feMergeNode in="b2" />
+                  <feMergeNode in="b1" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path
+              d="M 80 0 L 260 190 L 210 250 L 450 400 L 390 460 L 560 580"
+              stroke="#a7f3d0"
+              strokeWidth="4.5"
+              fill="none"
+              filter="url(#doomArcaneGlow)"
+              className="animate-pulse"
+              style={{ animationDuration: '0.24s' }}
+            />
+            <path
+              d="M 1120 0 L 940 200 L 990 260 L 750 410 L 810 470 L 650 590"
+              stroke="#10b981"
+              strokeWidth="5.5"
+              fill="none"
+              filter="url(#doomArcaneGlow)"
+              className="animate-pulse"
+              style={{ animationDuration: '0.3s', animationDelay: '0.06s' }}
+            />
+            <path
+              d="M 160 760 L 340 580 L 420 530 L 540 440"
+              stroke="#34d399"
+              strokeWidth="3"
+              fill="none"
+              filter="url(#doomArcaneGlow)"
+            />
+            <path
+              d="M 1040 760 L 860 590 L 780 530 L 660 440"
+              stroke="#6ee7b7"
+              strokeWidth="3"
+              fill="none"
+              filter="url(#doomArcaneGlow)"
+            />
+          </svg>
+
+          {/* Outer Latverian Arcane Ring */}
+          <div
+            className="absolute w-[80vmin] h-[80vmin] rounded-full border-4 border-dashed border-emerald-400/85 animate-spin"
+            style={{
+              animationDuration: '12s',
+              boxShadow: '0 0 45px rgba(16,185,129,0.7), inset 0 0 35px rgba(16,185,129,0.45)',
+            }}
+          />
+          {/* Inner Reverse-Spinning Iron & Gold Tech Ring */}
+          <div
+            className="absolute w-[58vmin] h-[58vmin] rounded-full border-2 border-slate-300/80 animate-spin"
+            style={{
+              animationDuration: '8s',
+              animationDirection: 'reverse',
+              boxShadow: '0 0 30px rgba(52,211,153,0.85)',
+            }}
+          />
+          {/* Rotating Arcane Diamond Seal */}
+          <div
+            className="absolute w-[42vmin] h-[42vmin] border-2 border-emerald-300/80 animate-spin"
+            style={{
+              transform: 'rotate(45deg)',
+              animationDuration: '9s',
+              boxShadow: '0 0 36px rgba(16,185,129,0.8), inset 0 0 24px rgba(16,185,129,0.4)',
+            }}
+          />
+          {/* Emerald Plasma Surge Streak */}
+          <div
+            className="absolute w-[120vw] h-6 opacity-70 animate-pulse"
+            style={{
+              background:
+                'linear-gradient(to right, transparent, rgba(16,185,129,0.35) 20%, rgba(209,250,229,0.92) 50%, rgba(16,185,129,0.35) 80%, transparent)',
+              transform: 'rotate(-10deg)',
+            }}
+          />
+        </div>
+      )}
+
+      {/* ── J. BATTLEWORLD MULTIVERSE WHITE-GOLD FRACTURE (God Emperor Doom) ── */}
+      {signature.vfxType === 'god_doom' && (
+        <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden">
+          {/* Radiant White-Gold Divine Pillar */}
+          <div
+            className="absolute inset-y-0 w-[34vmin] opacity-45 animate-pulse"
+            style={{
+              background:
+                'linear-gradient(to right, transparent, rgba(255,255,255,0.65) 45%, rgba(254,240,138,0.85) 50%, rgba(255,255,255,0.65) 55%, transparent)',
+            }}
+          />
+
+          {/* Multiverse Reality Shatter Cracks SVG */}
+          <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="godDoomGlow">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="b1" />
+                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b2" />
+                <feMerge>
+                  <feMergeNode in="b2" />
+                  <feMergeNode in="b1" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <g fill="none" filter="url(#godDoomGlow)" opacity="0.9">
+              <path d="M 600 400 L 430 250 L 320 265 L 140 110" stroke="#ffffff" strokeWidth="3.5" />
+              <path d="M 600 400 L 770 240 L 890 260 L 1060 95" stroke="#fef08a" strokeWidth="3.5" />
+              <path d="M 600 400 L 420 550 L 290 560 L 110 710" stroke="#fef08a" strokeWidth="3" />
+              <path d="M 600 400 L 790 545 L 910 565 L 1090 715" stroke="#ffffff" strokeWidth="3" />
+              <path d="M 600 400 L 600 180 L 570 90 L 615 0" stroke="#ffffff" strokeWidth="2.5" />
+              <path d="M 600 400 L 600 620 L 630 710 L 590 800" stroke="#fde047" strokeWidth="2.5" />
+            </g>
+          </svg>
+
+          {/* 6 Orbiting White-Gold Multiverse Shards */}
+          <div
+            className="absolute w-[78vmin] h-[78vmin] rounded-full animate-spin"
+            style={{ animationDuration: '9s' }}
+          >
+            {[0, 60, 120, 180, 240, 300].map((deg) => (
+              <div
+                key={deg}
+                className="absolute w-4 h-7 rotate-45 rounded-sm"
+                style={{
+                  top: '50%',
+                  left: '50%',
+                  transform: `rotate(${deg}deg) translateY(-39vmin) translate(-50%, -50%) rotate(45deg)`,
+                  background: 'linear-gradient(135deg, #ffffff 0%, #fef08a 55%, #cbd5e1 100%)',
+                  boxShadow: '0 0 18px 4px rgba(255,255,255,0.9), 0 0 32px rgba(250,204,21,0.75)',
+                }}
+              />
+            ))}
+          </div>
+
+          {/* Sovereign White & Gold Halos */}
+          <div
+            className="absolute w-[88vmin] h-[88vmin] rounded-full border-4 border-white/75 animate-ping"
+            style={{ animationDuration: '1.3s', boxShadow: '0 0 60px rgba(255,255,255,0.85)' }}
+          />
+          <div
+            className="absolute w-[64vmin] h-[64vmin] rounded-full border-2 border-yellow-200/90 animate-pulse"
+            style={{ boxShadow: '0 0 50px rgba(250,204,21,0.75), inset 0 0 45px rgba(255,255,255,0.55)' }}
+          />
+          <div
+            className="absolute w-[46vmin] h-[46vmin] rounded-full border border-white/90 animate-spin"
+            style={{ animationDuration: '16s', borderStyle: 'dashed' }}
+          />
+        </div>
+      )}
+
       {/* 6. Floating Cosmic Spark Embers */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {particles.map((p) => (

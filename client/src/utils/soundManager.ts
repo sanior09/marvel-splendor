@@ -2824,7 +2824,8 @@ class SoundManager {
       'doctor_strange', 'spider_man', 'black_panther', 'thanos',
       'scarlet_witch', 'captain_marvel', 'hawkeye', 'loki',
       'deadpool', 'black_widow', 'wolverine', 'she_hulk',
-      'magneto', 'groot', 'star_lord', 'jean_grey', 'nick_fury'
+      'magneto', 'groot', 'star_lord', 'jean_grey', 'nick_fury',
+      'doctor_doom', 'god_emperor_doom'
     ];
     heroIds.forEach((id) => {
       if (!this.heroAudioCache.has(id)) {
@@ -2853,7 +2854,14 @@ class SoundManager {
       audio.volume = Math.min(1, Math.max(0, this.volume * 1.15));
       const p = audio.play();
       if (p !== undefined) {
-        p.catch(() => {});
+        p.catch(() => {
+          // Fallback to .mp3 if .wav does not exist yet
+          try {
+            const mp3 = new Audio('/sounds/heroes/' + heroId + '.mp3');
+            mp3.volume = Math.min(1, Math.max(0, this.volume * 1.15));
+            mp3.play().catch(() => {});
+          } catch {}
+        });
       }
     } catch {}
   }

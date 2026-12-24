@@ -12,7 +12,9 @@ export type HeroVFXType =
   | 'mystic'       // Doctor Strange, Scarlet Witch, Loki, Jean Grey
   | 'web'          // Spider-Man, Miles Morales, Spider-Gwen
   | 'vibranium'    // Black Panther, Wolverine, Magneto
-  | 'infinity';    // Thanos, Galactus
+  | 'infinity'     // Thanos, Galactus
+  | 'doom'         // Doctor Doom (Emerald Arcane & Iron Seal)
+  | 'god_doom';    // God Emperor Doom (White-Gold Multiverse Fracture)
 
 export interface HeroSignature {
   id: string;
@@ -363,7 +365,7 @@ export const HERO_SIGNATURES: HeroSignature[] = [
     titleEn: 'GOD EMPEROR DOOM • MASTER OF BATTLEWORLD',
     tagline: 'พหุจักรวาลทั้งหมดคุกเข่าอยู่ใต้บัลลังก์แห่งดูม!',
     icon: '👑',
-    vfxType: 'infinity',
+    vfxType: 'god_doom',
     accentColor: '#f8fafc',
     glowColor: 'rgba(250, 204, 21, 0.85)',
     bgGradient: 'from-slate-100/25 via-amber-900/55 to-black/90',
@@ -377,7 +379,7 @@ export const HERO_SIGNATURES: HeroSignature[] = [
     titleEn: 'DOCTOR DOOM • MONARCH OF LATVERIA',
     tagline: 'ไม่มีผู้ใดทัดเทียมสติปัญญาและเวทมนตร์ของดูม!',
     icon: '👑',
-    vfxType: 'mystic',
+    vfxType: 'doom',
     accentColor: '#10b981',
     glowColor: 'rgba(16, 185, 129, 0.8)',
     bgGradient: 'from-emerald-700/35 via-slate-900/70 to-black/90',
