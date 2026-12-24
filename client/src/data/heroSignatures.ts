@@ -28,6 +28,8 @@ export interface HeroSignature {
   accentColor: string;
   glowColor: string;
   bgGradient: string;
+  audioSrc?: string;
+  durationMs?: number;
   soundKey:
     | 'thunder'
     | 'repulsor'
@@ -51,6 +53,8 @@ export interface HeroSignature {
 export const HERO_SIGNATURES: HeroSignature[] = [
   {
     id: 'thor',
+    audioSrc: '/sounds/heroes/thor.mp3',
+    durationMs: 5650,
     name: 'Thor',
     aliases: ['Thor', 'ธอร์'],
     titleTh: 'ธอร์ • เทพเจ้าสายฟ้า',
@@ -65,6 +69,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'storm',
+    audioSrc: '/sounds/heroes/storm.mp3?v=mv1',
+    durationMs: 5150,
     name: 'Storm',
     aliases: ['Storm', 'สตอร์ม'],
     titleTh: 'สตอร์ม • มิวแทนท์พายุ',
@@ -79,6 +85,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'iron_man',
+    audioSrc: '/sounds/heroes/iron_man.mp3',
+    durationMs: 3900,
     name: 'Iron Man',
     aliases: ['Iron Man', 'ไอรอนแมน', 'Tony Stark'],
     titleTh: 'ไอรอนแมน • อัจฉริยะเกราะเหล็ก',
@@ -93,6 +101,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'captain_america',
+    audioSrc: '/sounds/heroes/captain_america.mp3',
+    durationMs: 7850,
     name: 'Captain America',
     aliases: ['Captain America', 'กัปตันอเมริกา', 'Steve Rogers'],
     titleTh: 'กัปตันอเมริกา • ผู้พิทักษ์เสรีภาพ',
@@ -107,6 +117,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'hulk',
+    audioSrc: '/sounds/heroes/hulk.mp3',
+    durationMs: 4700,
     name: 'Hulk',
     aliases: ['Hulk', 'ฮัลค์', 'Bruce Banner'],
     titleTh: 'ฮัลค์ • พลังหมัดทำลายล้าง',
@@ -121,6 +133,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'doctor_strange',
+    audioSrc: '/sounds/heroes/doctor_strange.mp3?v=mv2',
+    durationMs: 3800,
     name: 'Doctor Strange',
     aliases: ['Doctor Strange', 'ด็อกเตอร์สเตรนจ์', 'ดร. สเตรนจ์', 'Stephen Strange'],
     titleTh: 'ด็อกเตอร์ สเตรนจ์ • จอมเวทย์สูงสุด',
@@ -135,6 +149,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'spider_man',
+    audioSrc: '/sounds/heroes/spider_man.mp3?v=mv1',
+    durationMs: 3780,
     name: 'Spider-Man',
     aliases: ['Spider-Man', 'Miles Morales', 'สไปเดอร์แมน', 'Spider-Gwen', 'Peter Parker'],
     titleTh: 'สไปเดอร์แมน • ฮีโร่เพื่อนบ้านผู้แสนดี',
@@ -149,6 +165,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'black_panther',
+    audioSrc: '/sounds/heroes/black_panther.mp3',
+    durationMs: 4500,
     name: 'Black Panther',
     aliases: ['Black Panther', 'แบล็คแพนเธอร์', "T'Challa"],
     titleTh: 'แบล็ค แพนเธอร์ • กษัตริย์แห่งวากานด้า',
@@ -163,6 +181,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'thanos',
+    audioSrc: '/sounds/heroes/thanos.mp3',
+    durationMs: 3800,
     name: 'Thanos',
     aliases: ['Thanos', 'ธานอส', 'Galactus'],
     titleTh: 'ธานอส • จอมราชันย์แห่งไททัน',
@@ -177,6 +197,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'scarlet_witch',
+    audioSrc: '/sounds/heroes/scarlet_witch.mp3?v=mv1',
+    durationMs: 3900,
     name: 'Scarlet Witch',
     aliases: ['Scarlet Witch', 'สการ์เล็ต วิทช์', 'Wanda', 'วันด้า'],
     titleTh: 'สการ์เล็ต วิทช์ • จอมเวทเคออส',
@@ -191,6 +213,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'captain_marvel',
+    audioSrc: '/sounds/heroes/captain_marvel.mp3?v=mv1',
+    durationMs: 4100,
     name: 'Captain Marvel',
     aliases: ['Captain Marvel', 'กัปตัน มาร์เวล', 'Carol Danvers'],
     titleTh: 'กัปตัน มาร์เวล • แสงสว่างแห่งจักรวาล',
@@ -205,6 +229,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'hawkeye',
+    audioSrc: '/sounds/heroes/hawkeye.mp3?v=mv2',
+    durationMs: 4150,
     name: 'Hawkeye',
     aliases: ['Hawkeye', 'ฮอว์กอาย', 'Clint Barton'],
     titleTh: 'ฮอว์กอาย • นักแม่นศรผู้ไม่เคยพลาด',
@@ -219,6 +245,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'loki',
+    audioSrc: '/sounds/heroes/loki.mp3?v=mv1',
+    durationMs: 5400,
     name: 'Loki',
     aliases: ['Loki', 'โลกิ'],
     titleTh: 'โลกิ • เทพแห่งมนตราและการลวง',
@@ -233,6 +261,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'deadpool',
+    audioSrc: '/sounds/heroes/deadpool.mp3',
+    durationMs: 3780,
     name: 'Deadpool',
     aliases: ['Deadpool', 'เดดพูล', 'Wade Wilson'],
     titleTh: 'เดดพูล • ทหารรับจ้างปากมาก',
@@ -247,6 +277,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'black_widow',
+    audioSrc: '/sounds/heroes/black_widow.mp3?v=mv1',
+    durationMs: 4600,
     name: 'Black Widow',
     aliases: ['Black Widow', 'แบล็ค วิโดว์', 'Natasha Romanoff'],
     titleTh: 'แบล็ค วิโดว์ • ยอดสายลับอเวนเจอร์ส',
@@ -261,6 +293,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'wolverine',
+    audioSrc: '/sounds/heroes/wolverine.mp3',
+    durationMs: 3780,
     name: 'Wolverine',
     aliases: ['Wolverine', 'วูล์ฟเวอรีน', 'Logan'],
     titleTh: 'วูล์ฟเวอรีน • กรงเล็บอดาแมนเทียม',
@@ -275,6 +309,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'she_hulk',
+    audioSrc: '/sounds/heroes/she_hulk.mp3?v=mv1',
+    durationMs: 3900,
     name: 'She-Hulk',
     aliases: ['She-Hulk', 'ชี-ฮัลค์', 'Jennifer Walters'],
     titleTh: 'ชี-ฮัลค์ • ฮีโร่ทนายสาวพลังยักษ์',
@@ -289,6 +325,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'magneto',
+    audioSrc: '/sounds/heroes/magneto.mp3?v=mv1',
+    durationMs: 6300,
     name: 'Magneto',
     aliases: ['Magneto', 'แมกนีโต', 'Erik Lehnsherr'],
     titleTh: 'แมกนีโต • จ้าวแห่งสนามแม่เหล็ก',
@@ -303,6 +341,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'groot',
+    audioSrc: '/sounds/heroes/groot.mp3',
+    durationMs: 3780,
     name: 'Groot',
     aliases: ['Groot', 'กรูท'],
     titleTh: 'กรูท • ผู้พิทักษ์พฤกษาพสุธา',
@@ -317,6 +357,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'star_lord',
+    audioSrc: '/sounds/heroes/star_lord.mp3?v=mv1',
+    durationMs: 3780,
     name: 'Star-Lord',
     aliases: ['Star-Lord', 'สตาร์ลอร์ด', 'Peter Quill'],
     titleTh: 'สตาร์ลอร์ด • ผู้นำการ์เดียนส์',
@@ -331,6 +373,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'jean_grey',
+    audioSrc: '/sounds/heroes/jean_grey.mp3?v=mv1',
+    durationMs: 5550,
     name: 'Jean Grey',
     aliases: ['Jean Grey', 'จีน เกรย์', 'Phoenix', 'ฟีนิกซ์'],
     titleTh: 'จีน เกรย์ • ร่างสถิตฟีนิกซ์',
@@ -345,6 +389,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
   },
   {
     id: 'nick_fury',
+    audioSrc: '/sounds/heroes/nick_fury.mp3',
+    durationMs: 5450,
     name: 'Nick Fury',
     aliases: ['Nick Fury', 'นิค ฟิวรี่'],
     titleTh: 'นิค ฟิวรี่ • ผู้อำนวยการชิลด์',
@@ -369,6 +415,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
     accentColor: '#f8fafc',
     glowColor: 'rgba(250, 204, 21, 0.85)',
     bgGradient: 'from-slate-100/25 via-amber-900/55 to-black/90',
+    audioSrc: '/sounds/heroes/doctor_doom.mp3?v=3',
+    durationMs: 5550,
     soundKey: 'snap',
   },
   {
@@ -383,6 +431,8 @@ export const HERO_SIGNATURES: HeroSignature[] = [
     accentColor: '#10b981',
     glowColor: 'rgba(16, 185, 129, 0.8)',
     bgGradient: 'from-emerald-700/35 via-slate-900/70 to-black/90',
+    audioSrc: '/sounds/heroes/doctor_doom.mp3?v=3',
+    durationMs: 5550,
     soundKey: 'chaos',
   },
 ];
@@ -401,7 +451,7 @@ export function getHeroSignature(cardName?: string | null): HeroSignature | null
 }
 
 export function playHeroSignatureSound(sig: HeroSignature): void {
-  if (!sig || !sig.id) return;
-  // Play authentic studio hero sound effect file
-  soundManager.playHeroAudio(sig.id);
+  if (sig.audioSrc) {
+    soundManager.playCustomHeroAudio(sig.audioSrc);
+  }
 }

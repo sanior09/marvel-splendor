@@ -15,7 +15,7 @@ class SoundManager {
   private listeners: Set<(muted: boolean) => void> = new Set();
   private lastSliderTickTime: number = 0;
   private lastSliderScore: number = -1;
-  private heroAudioCache: Map<string, HTMLAudioElement> = new Map();
+  private activeHeroAudio: HTMLAudioElement | null = null;
 
   constructor() {
     // Load persisted mute preference
@@ -100,6 +100,9 @@ class SoundManager {
     }
     if (this.masterGain && this.ctx) {
       this.masterGain.gain.setValueAtTime(this.muted ? 0 : this.volume, this.ctx.currentTime);
+    }
+    if (this.muted) {
+      this.stopHeroAudio();
     }
     this.listeners.forEach((listener) => listener(this.muted));
     if (!this.muted) {
@@ -2815,55 +2818,52 @@ class SoundManager {
   }
 
   /**
-   * Preload all 22 hero audio files into browser cache for zero-latency playback
+   * Play a hero-specific custom audio file (only for heroes with audioSrc configured)
    */
-  public preloadHeroSounds(): void {
-    if (typeof window === 'undefined') return;
-    const heroIds = [
-      'thor', 'storm', 'iron_man', 'captain_america', 'hulk',
-      'doctor_strange', 'spider_man', 'black_panther', 'thanos',
-      'scarlet_witch', 'captain_marvel', 'hawkeye', 'loki',
-      'deadpool', 'black_widow', 'wolverine', 'she_hulk',
-      'magneto', 'groot', 'star_lord', 'jean_grey', 'nick_fury',
-      'doctor_doom', 'god_emperor_doom'
-    ];
-    heroIds.forEach((id) => {
-      if (!this.heroAudioCache.has(id)) {
-        try {
-          const audio = new Audio('/sounds/heroes/' + id + '.wav');
-          audio.preload = 'auto';
-          this.heroAudioCache.set(id, audio);
-        } catch {}
-      }
-    });
+  public playCustomHeroAudio(src: string): void {
+    if (this.muted || typeof window === 'undefined') return;
+    this.stopHeroAudio();
+    try {
+      const audio = new Audio(src);
+      audio.volume = Math.min(1, Math.max(0, this.volume * 1.15));
+      this.activeHeroAudio = audio;
+      audio.addEventListener('ended', () => {
+        if (this.activeHeroAudio === audio) {
+          this.activeHeroAudio = null;
+        }
+      });
+      audio.play().catch(() => {});
+    } catch {
+      // Ignore playback errors on restricted environments
+    }
   }
 
   /**
-   * Play authentic real hero sound effect file (/sounds/heroes/{heroId}.wav)
+   * Stop currently playing custom hero audio (e.g. when user dismisses VFX early)
    */
-  public playHeroAudio(heroId: string): void {
-    if (this.muted) return;
+  public stopHeroAudio(): void {
+    if (!this.activeHeroAudio) return;
     try {
-      let audio = this.heroAudioCache.get(heroId);
-      if (!audio) {
-        audio = new Audio('/sounds/heroes/' + heroId + '.wav');
-        audio.preload = 'auto';
-        this.heroAudioCache.set(heroId, audio);
-      }
-      audio.currentTime = 0;
-      audio.volume = Math.min(1, Math.max(0, this.volume * 1.15));
-      const p = audio.play();
-      if (p !== undefined) {
-        p.catch(() => {
-          // Fallback to .mp3 if .wav does not exist yet
-          try {
-            const mp3 = new Audio('/sounds/heroes/' + heroId + '.mp3');
-            mp3.volume = Math.min(1, Math.max(0, this.volume * 1.15));
-            mp3.play().catch(() => {});
-          } catch {}
-        });
-      }
-    } catch {}
+      this.activeHeroAudio.pause();
+      this.activeHeroAudio.currentTime = 0;
+    } catch {
+      // Ignore
+    }
+    this.activeHeroAudio = null;
+  }
+
+  /**
+   * Hero character audio preloading disabled for legacy wav bank
+   */
+  public preloadHeroSounds(): void {
+    // Legacy wav preloading disabled
+  }
+
+  /**
+   * Legacy hero audio disabled; use playCustomHeroAudio via signature.audioSrc
+   */
+  public playHeroAudio(_heroId: string): void {
+    // Disabled
   }
 }
 

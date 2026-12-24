@@ -18,7 +18,6 @@ import { GameOver } from './GameOver';
 import { HeroModal } from './HeroModal';
 import { HeroRecruitVFX } from './HeroRecruitVFX';
 import { TutorialModal } from './TutorialModal';
-import { HeroVFXTestModal } from './HeroVFXTestModal';
 import { FinalRoundModal } from './FinalRoundModal';
 import { soundManager } from '../utils/soundManager';
 import { getMarvelMap } from '../data/marvelMaps';
@@ -98,7 +97,6 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
   const [heroModalPlayer, setHeroModalPlayer] = useState<Player | null>(null);
   const [heroModalColor, setHeroModalColor] = useState<CrystalColor | 'all'>('all');
   const [showTutorial, setShowTutorial] = useState(false);
-  const [showVFXLab, setShowVFXLab] = useState(false);
   const [showFinalRoundModal, setShowFinalRoundModal] = useState(false);
   const [selectedGems, setSelectedGems] = useState<CrystalColor[]>([]);
 
@@ -478,18 +476,6 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
           })}
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            soundManager.playModalOpen();
-            setShowVFXLab(true);
-          }}
-          className="w-8 h-8 flex-shrink-0 rounded-lg bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-xs text-purple-200 active:scale-95"
-          title="ดูเอฟเฟกต์การ์ด"
-          aria-label="ดูเอฟเฟกต์การ์ด"
-        >
-          🎬
-        </button>
         <button
           type="button"
           onClick={() => {
@@ -1017,7 +1003,6 @@ export const PortraitBoard: React.FC<PortraitBoardProps> = ({
         targetScore={state.targetScore ?? 16}
         playerCount={players.length}
       />
-      <HeroVFXTestModal isOpen={showVFXLab} onClose={() => setShowVFXLab(false)} playerName={myPlayer.name || 'SANIOR'} />
 
       {showFinalRoundModal && state.winTriggeredBy !== null && (() => {
         const triggerPlayer = players.find((p) => p.id === state.winTriggeredBy);
