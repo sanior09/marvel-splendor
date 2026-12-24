@@ -57,6 +57,7 @@ interface MarvelBotPreset {
 
 const POPULAR_MARVEL_BOTS: MarvelBotPreset[] = [
   { name: 'Doctor Doom', personality: 'stark', avatar: '👑', desc: 'จอมบงการยุทธวิธี เน้นสะสมแต้มใหญ่', avatarUrl: resolveMarvelAvatar('doctor_doom') },
+  { name: 'God Emperor Doom', personality: 'thanos', avatar: '⚡', desc: 'พระเจ้าจักรพรรดิแห่งแบทเทิลเวิลด์', avatarUrl: '/images/cards/t3_t05.jpg' },
   { name: 'Loki', personality: 'ultron', avatar: '🐍', desc: 'เจ้าเล่ห์ ขัดจังหวะและแย่งจองการ์ด', avatarUrl: resolveMarvelAvatar('loki') },
   { name: 'Thanos Bot', personality: 'thanos', avatar: '🧤', desc: 'มุ่งชิงถุงมือและกวาดอัญมณีทุกสี', avatarUrl: resolveMarvelAvatar('thanos') },
   { name: 'Tony Stark AI', personality: 'stark', avatar: '🦾', desc: 'อัจฉริยะเกราะเหล็ก บริหารเหรียญคุ้มค่า', avatarUrl: resolveMarvelAvatar('iron_man') },
@@ -2097,14 +2098,17 @@ export const Lobby: React.FC<LobbyProps> = ({
                     }}
                     className={[
                       'py-1 px-1.5 rounded-lg border text-left transition-all cursor-pointer flex items-center gap-1 min-w-0',
+                      map.id === 'battleworld' ? 'col-span-3 justify-center py-1.5' : '',
                       isSelected
                         ? 'bg-amber-500/20 border-amber-400 text-white shadow-[0_0_12px_rgba(245,158,11,0.25)] font-bold'
+                        : map.id === 'battleworld'
+                        ? 'bg-emerald-950/40 border-emerald-400/40 text-emerald-200 hover:bg-emerald-900/50 hover:text-white font-semibold'
                         : 'bg-white/[0.03] border-white/10 text-slate-400 hover:text-white hover:bg-white/[0.06]',
                     ].join(' ')}
                   >
                     <span className="text-xs shrink-0">{map.icon}</span>
                     <span className="text-[10px] font-sans truncate leading-tight">
-                      {map.name.split(' ')[0]}
+                      {map.id === 'battleworld' ? `${map.name} • NEW` : map.name.split(' ')[0]}
                     </span>
                   </button>
                 );

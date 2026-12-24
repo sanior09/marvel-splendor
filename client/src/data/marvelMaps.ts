@@ -135,6 +135,25 @@ export const MARVEL_MAPS: MarvelMapDefinition[] = [
       radial-gradient(ellipse at 50% 50%, #061917 0%, #020908 100%)
     `,
   },
+  {
+    id: 'battleworld',
+    name: 'แบทเทิลเวิลด์ (บัลลังก์แห่งดูม)',
+    nameEn: 'Battleworld',
+    subtitle: 'Doomstadt & Citadel of God Emperor Doom',
+    realm: 'Secret Wars • Multiverse',
+    icon: '👑',
+    badgeColor: 'from-emerald-500 to-slate-800',
+    accentBorder: 'border-emerald-400/60',
+    ambientColor: '#10b981',
+    imageUrl: '/images/maps/battleworld.jpg?v=1',
+    description: 'เศษเสี้ยวพหุจักรวาลที่หลอมรวมเป็นหนึ่งเดียว ภายใต้การปกครองของพระเจ้าจักรพรรดิแห่งดูม',
+    bgStyle: `
+      radial-gradient(ellipse at 50% 10%, rgba(16, 185, 129, 0.24) 0%, transparent 50%),
+      radial-gradient(ellipse at 85% 75%, rgba(234, 179, 8, 0.14) 0%, transparent 45%),
+      radial-gradient(ellipse at 15% 80%, rgba(15, 23, 42, 0.35) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 50%, #071610 0%, #020504 100%)
+    `,
+  },
 ];
 
 export const DEFAULT_MAP_ID = 'asgard';

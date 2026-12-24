@@ -113,6 +113,7 @@ export const TIER_2_CARDS: Card[] = [
   { id: 't2_a04', name: 'Spider-Gwen', tier: 2, avengersSymbol: false, points: 2, bonusColor: 'amethyst', cost: cost(0, 0, 0, 3, 5) },
   { id: 't2_a05', name: 'Spider-Man', tier: 2, avengersSymbol: false, points: 3, bonusColor: 'amethyst', cost: cost(0, 0, 6, 0, 0) },
   { id: 't2_a06', name: 'Gambit', tier: 2, avengersSymbol: false, points: 1, bonusColor: 'amethyst', cost: cost(0, 2, 2, 1, 0) },
+  { id: 't2_a07', name: 'Doctor Doom', tier: 2, avengersSymbol: false, points: 3, bonusColor: 'amethyst', cost: cost(3, 3, 2, 0, 0) },
 ];
 
 // ─── Tier 3 Cards (20 cards — 4 per stone color) ────────────
@@ -141,6 +142,7 @@ export const TIER_3_CARDS: Card[] = [
   { id: 't3_t02', name: 'Professor X', tier: 3, avengersSymbol: false, avengersCount: 0, points: 5, bonusColor: 'topaz', cost: cost(0, 0, 7, 0, 0) },
   { id: 't3_t03', name: 'Rocket Raccoon', tier: 3, avengersSymbol: false, avengersCount: 0, points: 4, bonusColor: 'topaz', cost: cost(3, 0, 5, 0, 3) },
   { id: 't3_t04', name: 'Thanos', tier: 3, avengersSymbol: false, avengersCount: 0, points: 6, bonusColor: 'topaz', cost: cost(0, 0, 7, 3, 0) },
+  { id: 't3_t05', name: 'God Emperor Doom', tier: 3, avengersSymbol: false, avengersCount: 0, points: 6, bonusColor: 'topaz', cost: cost(0, 3, 3, 5, 3) },
 
   // Power Stone (Amethyst / Purple) — 4 cards
   { id: 't3_a01', name: 'Scarlet Witch', tier: 3, avengersSymbol: true, avengersCount: 1, points: 4, bonusColor: 'amethyst', cost: cost(0, 0, 0, 0, 7) },
