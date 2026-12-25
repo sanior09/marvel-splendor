@@ -36,6 +36,7 @@ export const MARVEL_AVATARS: AvatarOption[] = [
   { id: 'groot',           name: 'Groot',           src: (marvelAvatarsData as Record<string, string>)['groot'] || '/images/avatars/groot.jpg',           color: 'ring-emerald-700' },
   { id: 'rocket',          name: 'Rocket',          src: (marvelAvatarsData as Record<string, string>)['rocket'] || '/images/avatars/rocket.jpg',          color: 'ring-orange-500' },
   { id: 'doctor_doom',     name: 'Doctor Doom',     src: (marvelAvatarsData as Record<string, string>)['doctor_doom'] || '/images/avatars/doctor_doom.jpg', color: 'ring-emerald-600' },
+  { id: 'god_emperor_doom', name: 'God Emperor Doom', src: '/images/avatars/god_emperor_doom.jpg', color: 'ring-amber-200' },
 ];
 
 const FALLBACK_COLORS: Record<string, string> = {
@@ -50,6 +51,7 @@ const FALLBACK_COLORS: Record<string, string> = {
   deadpool: 'from-red-600 to-neutral-900', wolverine: 'from-amber-500 to-blue-700',
   groot: 'from-emerald-800 to-amber-900', rocket: 'from-orange-600 to-slate-800',
   doctor_doom: 'from-emerald-700 to-green-950',
+  god_emperor_doom: 'from-slate-200 via-amber-200 to-slate-800',
 };
 
 const FALLBACK_EMOJI: Record<string, string> = {
@@ -59,6 +61,7 @@ const FALLBACK_EMOJI: Record<string, string> = {
   captain_marvel: '⭐', vision: '🤖', ant_man: '🐜', war_machine: '⚙️',
   deadpool: '⚔️', wolverine: '🐺', groot: '🌳', rocket: '🦝',
   doctor_doom: '👑',
+  god_emperor_doom: '⚡',
 };
 
 interface HeroAvatarImgProps {

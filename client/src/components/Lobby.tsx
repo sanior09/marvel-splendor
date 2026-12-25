@@ -58,7 +58,7 @@ interface MarvelBotPreset {
 
 const POPULAR_MARVEL_BOTS: MarvelBotPreset[] = [
   { name: 'Doctor Doom', personality: 'stark', avatar: '👑', desc: 'จอมบงการยุทธวิธี เน้นสะสมแต้มใหญ่', avatarUrl: resolveMarvelAvatar('doctor_doom') },
-  { name: 'God Emperor Doom', personality: 'thanos', avatar: '⚡', desc: 'พระเจ้าจักรพรรดิแห่งแบทเทิลเวิลด์', avatarUrl: '/images/cards/t3_t05.jpg' },
+  { name: 'God Emperor Doom', personality: 'thanos', avatar: '⚡', desc: 'พระเจ้าจักรพรรดิแห่งแบทเทิลเวิลด์', avatarUrl: '/images/avatars/god_emperor_doom.jpg' },
   { name: 'Loki', personality: 'ultron', avatar: '🐍', desc: 'เจ้าเล่ห์ ขัดจังหวะและแย่งจองการ์ด', avatarUrl: resolveMarvelAvatar('loki') },
   { name: 'Thanos Bot', personality: 'thanos', avatar: '🧤', desc: 'มุ่งชิงถุงมือและกวาดอัญมณีทุกสี', avatarUrl: resolveMarvelAvatar('thanos') },
   { name: 'Tony Stark AI', personality: 'stark', avatar: '🦾', desc: 'อัจฉริยะเกราะเหล็ก บริหารเหรียญคุ้มค่า', avatarUrl: resolveMarvelAvatar('iron_man') },
@@ -385,7 +385,14 @@ export const Lobby: React.FC<LobbyProps> = ({
   const handleConfirmAddBot = () => {
     const nameToAdd = newBotName.trim() || 'Marvel AI';
     const preset = POPULAR_MARVEL_BOTS.find((b) => b.name.toLowerCase() === nameToAdd.toLowerCase());
-    const botAvatarUrl = preset?.avatarUrl || (nameToAdd.toLowerCase().includes('doom') ? '/images/avatars/doctor_doom.jpg' : undefined);
+    const lowerBot = nameToAdd.toLowerCase();
+    const botAvatarUrl = preset?.avatarUrl || (
+      lowerBot.includes('god') && lowerBot.includes('doom')
+        ? '/images/avatars/god_emperor_doom.jpg'
+        : lowerBot.includes('doom')
+        ? '/images/avatars/doctor_doom.jpg'
+        : undefined
+    );
     soundManager.playButtonClick();
     onAddBot(nameToAdd, newBotPersonality, (success) => {
       if (success) {

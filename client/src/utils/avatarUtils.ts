@@ -99,9 +99,9 @@ export const resolveMarvelAvatar = (
     target.includes('god emperor doom') ||
     target.includes('god_emperor_doom') ||
     target.includes('god doom') ||
-    (currentAvatarUrl && currentAvatarUrl.includes('t3_t05'))
+    (currentAvatarUrl && (currentAvatarUrl.includes('god_emperor_doom') || currentAvatarUrl.includes('t3_t05')))
   ) {
-    return '/images/cards/t3_t05.jpg';
+    return '/images/avatars/god_emperor_doom.jpg';
   }
 
   // Preserve direct card portrait paths if supplied

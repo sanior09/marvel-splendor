@@ -645,7 +645,7 @@ export class RoomManager {
     const botId = uuidv4();
     const defaultBots = [
       { name: 'Doctor Doom', personality: 'stark', avatarUrl: '/images/avatars/doctor_doom.jpg' },
-      { name: 'God Emperor Doom', personality: 'thanos', avatarUrl: '/images/cards/t3_t05.jpg' },
+      { name: 'God Emperor Doom', personality: 'thanos', avatarUrl: '/images/avatars/god_emperor_doom.jpg' },
       { name: 'Loki', personality: 'ultron', avatarUrl: '/images/avatars/loki.jpg' },
       { name: 'Thanos Bot', personality: 'thanos', avatarUrl: '/images/avatars/thanos.jpg' },
       { name: 'Tony Stark AI', personality: 'stark', avatarUrl: '/images/avatars/iron_man.jpg' },
@@ -659,7 +659,7 @@ export class RoomManager {
 
     const finalBotName = botName ?? nextDefault.name;
     const resolvedAvatarUrl = avatarUrl ??
-      (finalBotName.toLowerCase().includes('god') && finalBotName.toLowerCase().includes('doom') ? '/images/cards/t3_t05.jpg' :
+      (finalBotName.toLowerCase().includes('god') && finalBotName.toLowerCase().includes('doom') ? '/images/avatars/god_emperor_doom.jpg' :
         finalBotName.toLowerCase().includes('doom') ? '/images/avatars/doctor_doom.jpg' :
           finalBotName.toLowerCase().includes('loki') ? '/images/avatars/loki.jpg' :
             finalBotName.toLowerCase().includes('thanos') ? '/images/avatars/thanos.jpg' :
@@ -717,7 +717,7 @@ export class RoomManager {
 
     const botTemplates = [
       { name: 'Doctor Doom', personality: 'stark', avatarKey: 'doctor_doom' },
-      { name: 'God Emperor Doom', personality: 'thanos', avatarKey: '/images/cards/t3_t05.jpg' },
+      { name: 'God Emperor Doom', personality: 'thanos', avatarKey: '/images/avatars/god_emperor_doom.jpg' },
       { name: 'Loki', personality: 'ultron', avatarKey: 'loki' },
     ];
 
@@ -730,7 +730,7 @@ export class RoomManager {
       const lowerName = finalBotName.toLowerCase();
       const resolvedBotAvatar = customName
         ? lowerName.includes('god') && lowerName.includes('doom')
-          ? '/images/cards/t3_t05.jpg'
+          ? '/images/avatars/god_emperor_doom.jpg'
           : undefined
         : template.avatarKey;
       room.sessions.push({
