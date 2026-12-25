@@ -93,8 +93,23 @@ export const resolveMarvelAvatar = (
     return currentAvatarUrl;
   }
 
-  // 3. Match by character name keywords if name is provided
+  // 2.5 Special handling for God Emperor Doom (distinct white-gold portrait)
   const target = (nameOrKey || '').toLowerCase();
+  if (
+    target.includes('god emperor doom') ||
+    target.includes('god_emperor_doom') ||
+    target.includes('god doom') ||
+    (currentAvatarUrl && currentAvatarUrl.includes('t3_t05'))
+  ) {
+    return '/images/cards/t3_t05.jpg';
+  }
+
+  // Preserve direct card portrait paths if supplied
+  if (currentAvatarUrl && currentAvatarUrl.startsWith('/images/cards/')) {
+    return currentAvatarUrl;
+  }
+
+  // 3. Match by character name keywords if name is provided
   for (const [kw, avatarKey] of Object.entries(CHARACTER_KEY_MAP)) {
     if (target.includes(kw) && avatarMap[avatarKey]) {
       return avatarMap[avatarKey];

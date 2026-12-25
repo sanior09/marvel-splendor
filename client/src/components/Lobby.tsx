@@ -256,8 +256,8 @@ export const Lobby: React.FC<LobbyProps> = ({
   const [botCount, setBotCount] = useState<number>(2);
   const [botNames, setBotNames] = useState<string[]>([
     'Doctor Doom',
+    'God Emperor Doom',
     'Loki',
-    'Thanos Bot',
   ]);
   const [customBotSlots, setCustomBotSlots] = useState<Record<number, boolean>>({});
   const [selectingBotSlot, setSelectingBotSlot] = useState<number | null>(null);
@@ -1526,7 +1526,7 @@ export const Lobby: React.FC<LobbyProps> = ({
                       <span className="text-[9.5px] font-mono text-slate-300 shrink-0">จัดทีมด่วน:</span>
                       {[
                         { label: 'อเวนเจอร์ส', icon: '🛡️', bots: ['Tony Stark AI', 'Captain America', 'Thor Odinson'] },
-                        { label: 'วายร้าย', icon: '👑', bots: ['Doctor Doom', 'Loki', 'Thanos Bot'] },
+                        { label: 'วายร้าย', icon: '👑', bots: ['Doctor Doom', 'God Emperor Doom', 'Thanos Bot'] },
                         { label: 'จอมเวทย์', icon: '✨', bots: ['Doctor Strange', 'Scarlet Witch', 'Vision'] },
                         { label: 'เอ็กซ์เมน', icon: '⚔️', bots: ['Wolverine', 'Deadpool', 'Spider-Man'] },
                       ].map((preset) => (

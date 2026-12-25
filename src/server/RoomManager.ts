@@ -645,6 +645,7 @@ export class RoomManager {
     const botId = uuidv4();
     const defaultBots = [
       { name: 'Doctor Doom', personality: 'stark', avatarUrl: '/images/avatars/doctor_doom.jpg' },
+      { name: 'God Emperor Doom', personality: 'thanos', avatarUrl: '/images/cards/t3_t05.jpg' },
       { name: 'Loki', personality: 'ultron', avatarUrl: '/images/avatars/loki.jpg' },
       { name: 'Thanos Bot', personality: 'thanos', avatarUrl: '/images/avatars/thanos.jpg' },
       { name: 'Tony Stark AI', personality: 'stark', avatarUrl: '/images/avatars/iron_man.jpg' },
@@ -658,11 +659,12 @@ export class RoomManager {
 
     const finalBotName = botName ?? nextDefault.name;
     const resolvedAvatarUrl = avatarUrl ??
-      (finalBotName.toLowerCase().includes('doom') ? '/images/avatars/doctor_doom.jpg' :
-        finalBotName.toLowerCase().includes('loki') ? '/images/avatars/loki.jpg' :
-          finalBotName.toLowerCase().includes('thanos') ? '/images/avatars/thanos.jpg' :
-            finalBotName.toLowerCase().includes('stark') || finalBotName.toLowerCase().includes('iron') ? '/images/avatars/iron_man.jpg' :
-              nextDefault.avatarUrl);
+      (finalBotName.toLowerCase().includes('god') && finalBotName.toLowerCase().includes('doom') ? '/images/cards/t3_t05.jpg' :
+        finalBotName.toLowerCase().includes('doom') ? '/images/avatars/doctor_doom.jpg' :
+          finalBotName.toLowerCase().includes('loki') ? '/images/avatars/loki.jpg' :
+            finalBotName.toLowerCase().includes('thanos') ? '/images/avatars/thanos.jpg' :
+              finalBotName.toLowerCase().includes('stark') || finalBotName.toLowerCase().includes('iron') ? '/images/avatars/iron_man.jpg' :
+                nextDefault.avatarUrl);
 
     room.sessions.push({
       id: botId,
@@ -715,8 +717,8 @@ export class RoomManager {
 
     const botTemplates = [
       { name: 'Doctor Doom', personality: 'stark', avatarKey: 'doctor_doom' },
+      { name: 'God Emperor Doom', personality: 'thanos', avatarKey: '/images/cards/t3_t05.jpg' },
       { name: 'Loki', personality: 'ultron', avatarKey: 'loki' },
-      { name: 'Thanos Bot', personality: 'thanos', avatarKey: 'thanos' },
     ];
 
     const actualCount = Math.min(Math.max(1, botCount), 3);
@@ -725,11 +727,17 @@ export class RoomManager {
       const customName = botNames?.[i]?.trim();
       const botId = uuidv4();
       const finalBotName = customName || template.name;
+      const lowerName = finalBotName.toLowerCase();
+      const resolvedBotAvatar = customName
+        ? lowerName.includes('god') && lowerName.includes('doom')
+          ? '/images/cards/t3_t05.jpg'
+          : undefined
+        : template.avatarKey;
       room.sessions.push({
         id: botId,
         name: finalBotName,
         socketId: `bot_${botId}`,
-        avatarUrl: customName ? undefined : template.avatarKey,
+        avatarUrl: resolvedBotAvatar,
         isBot: true,
         botPersonality: template.personality,
       });
