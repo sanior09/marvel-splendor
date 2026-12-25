@@ -2098,34 +2098,61 @@ export const Lobby: React.FC<LobbyProps> = ({
             })()}
 
             {/* Quick Interactive Map Switcher Chips */}
-            <div className="grid grid-cols-3 gap-1 pt-0.5">
-              {MARVEL_MAPS.map((map) => {
-                const isSelected = selectedMapId === map.id;
-                return (
-                  <button
-                    key={map.id}
-                    type="button"
-                    onClick={() => {
-                      soundManager.playButtonClick();
-                      setSelectedMapId(map.id);
-                    }}
-                    className={[
-                      'py-1 px-1.5 rounded-lg border text-left transition-all cursor-pointer flex items-center gap-1 min-w-0',
-                      map.id === 'battleworld' ? 'col-span-3 justify-center py-1.5' : '',
-                      isSelected
-                        ? 'bg-amber-500/20 border-amber-400 text-white shadow-[0_0_12px_rgba(245,158,11,0.25)] font-bold'
-                        : map.id === 'battleworld'
-                        ? 'bg-slate-200/10 border-slate-300/40 text-slate-100 hover:bg-slate-200/20 hover:text-white font-semibold'
-                        : 'bg-white/[0.03] border-white/10 text-slate-400 hover:text-white hover:bg-white/[0.06]',
-                    ].join(' ')}
-                  >
-                    <span className="text-xs shrink-0">{map.icon}</span>
-                    <span className="text-[10px] font-sans truncate leading-tight">
-                      {map.id === 'battleworld' ? `${map.name} • NEW` : map.name.split(' ')[0]}
-                    </span>
-                  </button>
-                );
-              })}
+            <div className="space-y-1 pt-0.5">
+              <div className="grid grid-cols-3 gap-1">
+                {MARVEL_MAPS.filter((m) => m.id !== 'battleworld' && m.id !== 'incursion').map((map) => {
+                  const isSelected = selectedMapId === map.id;
+                  return (
+                    <button
+                      key={map.id}
+                      type="button"
+                      onClick={() => {
+                        soundManager.playButtonClick();
+                        setSelectedMapId(map.id);
+                      }}
+                      className={[
+                        'py-1 px-1.5 rounded-lg border text-left transition-all cursor-pointer flex items-center gap-1 min-w-0',
+                        isSelected
+                          ? 'bg-amber-500/20 border-amber-400 text-white shadow-[0_0_12px_rgba(245,158,11,0.25)] font-bold'
+                          : 'bg-white/[0.03] border-white/10 text-slate-400 hover:text-white hover:bg-white/[0.06]',
+                      ].join(' ')}
+                    >
+                      <span className="text-xs shrink-0">{map.icon}</span>
+                      <span className="text-[10px] font-sans truncate leading-tight">
+                        {map.name.split(' ')[0]}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="grid grid-cols-2 gap-1">
+                {MARVEL_MAPS.filter((m) => m.id === 'battleworld' || m.id === 'incursion').map((map) => {
+                  const isSelected = selectedMapId === map.id;
+                  return (
+                    <button
+                      key={map.id}
+                      type="button"
+                      onClick={() => {
+                        soundManager.playButtonClick();
+                        setSelectedMapId(map.id);
+                      }}
+                      className={[
+                        'py-1.5 px-2 rounded-lg border text-center transition-all cursor-pointer flex items-center justify-center gap-1 min-w-0',
+                        isSelected
+                          ? 'bg-amber-500/20 border-amber-400 text-white shadow-[0_0_12px_rgba(245,158,11,0.25)] font-bold'
+                          : map.id === 'incursion'
+                          ? 'bg-orange-500/10 border-orange-400/40 text-orange-100 hover:bg-orange-500/20 hover:text-white font-semibold'
+                          : 'bg-slate-200/10 border-slate-300/40 text-slate-100 hover:bg-slate-200/20 hover:text-white font-semibold',
+                      ].join(' ')}
+                    >
+                      <span className="text-xs shrink-0">{map.icon}</span>
+                      <span className="text-[10px] font-sans truncate leading-tight">
+                        {map.id === 'incursion' ? `${map.name.split(' ')[0]} • NEW` : map.name.split(' ')[0]}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 

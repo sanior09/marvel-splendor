@@ -154,6 +154,25 @@ export const MARVEL_MAPS: MarvelMapDefinition[] = [
       radial-gradient(ellipse at 50% 50%, #1c2026 0%, #090b0f 100%)
     `,
   },
+  {
+    id: 'incursion',
+    name: 'อินเคอร์ชัน (โลกชนโลก)',
+    nameEn: 'Multiverse Incursion',
+    subtitle: 'Secret Wars • Collision of Worlds',
+    realm: 'Secret Wars • Multiverse',
+    icon: '💥',
+    badgeColor: 'from-orange-500 via-red-600 to-emerald-600',
+    accentBorder: 'border-orange-400/60',
+    ambientColor: '#f97316',
+    imageUrl: '/images/maps/incursion.jpg?v=1',
+    description: 'ปรากฏการณ์โลกสองมิติพุ่งชนกันกลางอวกาศ เปลวเพลิงสีทองและสายฟ้ามรกตปะทุแยกพหุจักรวาล',
+    bgStyle: `
+      radial-gradient(ellipse at 25% 50%, rgba(59, 130, 246, 0.20) 0%, transparent 50%),
+      radial-gradient(ellipse at 75% 50%, rgba(239, 68, 68, 0.20) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(249, 115, 22, 0.22) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 50%, #140b0e 0%, #050508 100%)
+    `,
+  },
 ];
 
 export const DEFAULT_MAP_ID = 'asgard';
